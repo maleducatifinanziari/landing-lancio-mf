@@ -2247,5 +2247,71 @@
     </div>
   </footer>
 
+  <!-- TRACCIAMENTO CHECKOUT
+       1) Salva i parametri UTM con cui la persona è arrivata (validi 30 giorni).
+       2) Quando clicca un bottone che porta al pagamento (Esmerise o un altro sito),
+          aggiunge gli UTM al link e invia a Meta l'evento InitiateCheckout.
+       Funziona da solo anche quando a gennaio i bottoni "Iscrizioni chiuse" diventano link. -->
+  <script>
+  (function () {
+    var CHIAVI = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fonte'];
+    var MEMORIA = 'mf_utm';
+    var TRENTA_GIORNI = 30 * 24 * 60 * 60 * 1000;
+
+    // Legge gli UTM dall'indirizzo della pagina e li salva nel browser
+    var params = new URLSearchParams(window.location.search);
+    var trovati = {};
+    CHIAVI.forEach(function (k) { if (params.get(k)) trovati[k] = params.get(k); });
+    try {
+      if (Object.keys(trovati).length) {
+        localStorage.setItem(MEMORIA, JSON.stringify({ dati: trovati, quando: Date.now() }));
+      }
+    } catch (e) {}
+
+    // Recupera gli UTM salvati (se non sono scaduti)
+    function utmSalvati() {
+      try {
+        var s = JSON.parse(localStorage.getItem(MEMORIA) || 'null');
+        if (s && Date.now() - s.quando < TRENTA_GIORNI) return s.dati;
+      } catch (e) {}
+      return {};
+    }
+
+    // È un link verso il pagamento? (Esmerise, oppure un bottone che porta fuori dal sito)
+    function eCheckout(link) {
+      if (!link || !link.href || link.href.indexOf('http') !== 0) return false;
+      if (/esmerise/i.test(link.href)) return true;
+      var esterno = link.hostname && link.hostname !== window.location.hostname;
+      var eBottone = /\bmf-(card-)?btn\b|\bmf-btn-secondary\b/.test(link.className || '');
+      return esterno && eBottone;
+    }
+
+    document.addEventListener('click', function (ev) {
+      var link = ev.target.closest ? ev.target.closest('a') : null;
+      if (!eCheckout(link)) return;
+
+      // Aggiunge gli UTM al link del pagamento, senza sovrascrivere quelli già presenti
+      var utm = utmSalvati();
+      try {
+        var url = new URL(link.href);
+        Object.keys(utm).forEach(function (k) {
+          if (!url.searchParams.has(k)) url.searchParams.set(k, utm[k]);
+        });
+        link.href = url.toString();
+      } catch (e) {}
+
+      // Evento Meta: la persona ha cliccato per acquistare
+      if (typeof fbq === 'function') {
+        var card = link.closest('.mf-card-plus, .mf-card-exclusive, .mf-card-premium');
+        var etichetta = card && card.querySelector('.mf-card-label');
+        fbq('track', 'InitiateCheckout', {
+          content_name: 'Il Tuo Budget a Prova di Bomba' + (etichetta ? ' ' + etichetta.textContent.trim() : ''),
+          currency: 'EUR'
+        });
+      }
+    }, true);
+  })();
+  </script>
+
 </body>
 </html>
