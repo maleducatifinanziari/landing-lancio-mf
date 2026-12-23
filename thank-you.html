@@ -6,6 +6,44 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Grazie! Il tuo corso ti aspetta — Maleducati Finanziari</title>
 
+  <!-- Google Analytics 4 -->
+  <script>
+  // Analytics parte solo se la persona ha accettato i cookie di misurazione
+  // nel banner Iubenda (finalità 4). La scelta vale per tutti i siti MF.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-EVNS1WTGJG');
+  (function () {
+    // Le prove in locale non devono finire nelle statistiche
+    if (!/(^|\.)maleducatifinanziari\.com$/.test(location.hostname)) return;
+
+    function consenso() {
+      var m = document.cookie.match(/(?:^|;\s*)_iub_cs-77626781=([^;]+)/);
+      if (!m) return false;
+      try {
+        var p = JSON.parse(decodeURIComponent(m[1])).purposes;
+        return !!p && p['4'] === true;
+      } catch (e) { return false; }
+    }
+
+    function avvia() {
+      if (!consenso()) return false;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EVNS1WTGJG';
+      document.head.appendChild(s);
+      return true;
+    }
+
+    // Se il consenso non c'è ancora, ricontrolla mentre la pagina è aperta
+    if (!avvia()) {
+      var timer = setInterval(function () { if (avvia()) clearInterval(timer); }, 1000);
+    }
+  })();
+  </script>
+  <!-- Fine Google Analytics 4 -->
+
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -43,6 +81,13 @@
     } catch (e) {}
 
     var fascia = new Date() < FINE_VANTAGGIO ? 'vantaggio' : 'pieno';
+    // Vendita su Analytics
+    gtag('event', 'purchase', {
+      transaction_id: piano + '-' + Date.now(),
+      value: PREZZI[piano][fascia],
+      currency: 'EUR',
+      items: [{ item_id: piano, item_name: 'Il Tuo Budget a Prova di Bomba - ' + piano, price: PREZZI[piano][fascia], quantity: 1 }]
+    });
     fbq('track', 'Purchase', {
       value: PREZZI[piano][fascia],
       currency: 'EUR',
