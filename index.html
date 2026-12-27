@@ -144,6 +144,27 @@
     .mf-hero .mf-date { font-size: 16px; font-weight: 700; margin: 22px 0; }
     .mf-hero img { width: 100%; border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 58, 100, 0.16); }
 
+    /* ===== COUNTDOWN ===== */
+    .mf-conto { margin: 0 0 26px; }
+    .mf-hero .mf-conto-titolo, .mf-cta-finale .mf-conto-titolo { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+    .mf-countdown { display: flex; gap: 8px; }
+    .mf-cta-finale .mf-countdown { justify-content: center; }
+    .mf-countdown span {
+      flex: 0 1 68px;
+      min-width: 0;
+      padding: 10px 8px 8px;
+      border-radius: 10px;
+      background: var(--mf-navy);
+      color: var(--mf-white);
+      font-family: var(--mf-font-title);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-countdown small { display: block; margin-top: 4px; font-family: var(--mf-font-body); font-size: 12px; font-weight: 500; }
+
     /* ===== 2. RECENSIONI ===== */
     .mf-recensioni-alto { background: var(--mf-azzurro); }
     .mf-recensioni-alto h2, .mf-recensioni-tutte h2 { text-align: center; margin-bottom: 40px; }
@@ -323,6 +344,10 @@
         <p class="mf-date" data-fase="prima">Iscrizioni aperte da martedì 29 dicembre alle 18 a domenica 3 gennaio alle 23:59</p>
         <p class="mf-date" data-fase="libro aperto">Iscrizioni aperte fino a domenica 3 gennaio alle 23:59</p>
         <p class="mf-date" data-fase="chiuso">Le iscrizioni sono chiuse</p>
+        <div class="mf-conto" data-fase="prima libro aperto">
+          <p class="mf-conto-titolo"><span data-fase="prima">Le iscrizioni aprono tra</span><span data-fase="libro aperto">Le iscrizioni chiudono tra</span></p>
+          <div class="mf-countdown" role="timer"></div>
+        </div>
         <a data-fase="prima libro aperto" href="#mf-pricing" class="mf-btn">Sì, voglio iniziare &rarr;</a>
       </div>
       <img src="foto-chisiamo.jpg" alt="Dora e Davide davanti al computer">
@@ -730,7 +755,11 @@
       <p data-fase="prima">Iscrizioni aperte da martedì 29 dicembre alle 18</p>
       <p data-fase="libro aperto">Iscrizioni aperte fino a domenica 3 gennaio alle 23:59</p>
       <p data-fase="chiuso">Le iscrizioni sono chiuse</p>
-      <a data-fase="prima libro aperto" href="#mf-pricing" class="mf-btn">Sì, voglio iniziare &rarr;</a>
+      <div class="mf-conto" data-fase="prima libro aperto">
+          <p class="mf-conto-titolo"><span data-fase="prima">Le iscrizioni aprono tra</span><span data-fase="libro aperto">Le iscrizioni chiudono tra</span></p>
+          <div class="mf-countdown" role="timer"></div>
+        </div>
+        <a data-fase="prima libro aperto" href="#mf-pricing" class="mf-btn">Sì, voglio iniziare &rarr;</a>
     </div>
   </section>
 
@@ -755,12 +784,23 @@
     // Solo in anteprima sul computer: ?fase=libro mostra la pagina in quella fase
     var prova = location.hostname === 'localhost' ? new URLSearchParams(location.search).get('fase') : null;
 
+    // Countdown: prima dell'apertura punta a martedì alle 18, poi alla chiusura
+    function conta(scadenza, ora) {
+      var s = Math.max(0, Math.floor((scadenza - ora) / 1000));
+      var parti = [[Math.floor(s / 86400), 'giorni', 'giorno'], [Math.floor(s / 3600) % 24, 'ore', 'ora'], [Math.floor(s / 60) % 60, 'minuti', 'minuto'], [s % 60, 'secondi', 'secondo']];
+      var html = parti.map(function (p) {
+        return '<span>' + p[0] + '<small>' + (p[0] === 1 ? p[2] : p[1]) + '</small></span>';
+      }).join('');
+      document.querySelectorAll('.mf-countdown').forEach(function (el) { el.innerHTML = html; });
+    }
+
     function aggiorna() {
       var ora = new Date();
       var fase = prova || (ora < APERTURA ? 'prima' : ora < FINE_LIBRO ? 'libro' : ora < CHIUSURA ? 'aperto' : 'chiuso');
       document.querySelectorAll('[data-fase]').forEach(function (el) {
         el.classList.toggle('mf-fase-attiva', el.getAttribute('data-fase').split(' ').indexOf(fase) !== -1);
       });
+      conta(fase === 'prima' ? APERTURA : CHIUSURA, ora);
     }
     aggiorna();
     setInterval(aggiorna, 1000);
