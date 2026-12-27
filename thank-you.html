@@ -211,6 +211,7 @@
     }
 
     .mf-btn:hover { background: #3d8ab8; }
+    .mf-btn-card { margin: 20px 0 0; }
 
     /* ============================================================
        CARD PRIMI PASSI
@@ -368,10 +369,28 @@
       </div>
 
       <div class="mf-card">
-        <div class="mf-card-title">Hai scelto un'opzione con gli incontri inclusi?</div>
-        <p>Ti contatteremo nei prossimi giorni per pianificare il primo incontro.</p>
+        <div class="mf-card-title">Hai scelto Premium?</div>
+        <p>Scrivici su WhatsApp per prenotare il primo incontro con noi.</p>
         <p>Intanto puoi iniziare a seguire le video lezioni.</p>
+        <a href="https://wa.me/393758374013?text=Ciao%2C%20ho%20acquistato%20Il%20Tuo%20Budget%20a%20Prova%20di%20Bomba%20Premium%20e%20vorrei%20prenotare%20il%20primo%20incontro." target="_blank" rel="noopener" class="mf-btn mf-btn-card">Prenota il primo incontro &rarr;</a>
       </div>
+
+      <!-- Libro in omaggio: solo per chi si iscrive entro il 31 dicembre 2026 -->
+      <div class="mf-card" id="libro-omaggio" hidden>
+        <div class="mf-card-title">Il nostro libro in omaggio per te</div>
+        <p>Con l'iscrizione entro il 31 dicembre ricevi una copia del nostro libro, spedita al tuo indirizzo.</p>
+        <p>Scrivici su WhatsApp nome, cognome e indirizzo completo.</p>
+        <a href="https://wa.me/393758374013?text=Ciao%2C%20ho%20acquistato%20Il%20Tuo%20Budget%20a%20Prova%20di%20Bomba.%20Ecco%20nome%2C%20cognome%20e%20indirizzo%20per%20ricevere%20il%20libro%20in%20omaggio%3A%20" target="_blank" rel="noopener" class="mf-btn mf-btn-card">Invia il tuo indirizzo &rarr;</a>
+      </div>
+      <script>
+      // Il riquadro del libro sparisce dopo il 31 dicembre. I 15 minuti in più servono
+      // a chi paga a ridosso della mezzanotte e arriva qui subito dopo.
+      (function () {
+        var FINE_LIBRO = new Date('2027-01-01T00:15:00+01:00');
+        var prova = location.hostname === 'localhost' && /libro=no/.test(location.search);
+        document.getElementById('libro-omaggio').hidden = prova || new Date() >= FINE_LIBRO;
+      })();
+      </script>
 
       <div class="mf-firma">
         <img src="foto-chisiamo.jpg" alt="Dora e Davide">

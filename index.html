@@ -70,2195 +70,708 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
-  <!-- GSAP 3.12.5 + ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
   <style>
-    /* ============================================================
-       RESET + BASE
-       ============================================================ */
+    /* ===== BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     :root {
-      --mf-navy:       #003a64;
-      --mf-blue:       #54a2d2;
-      --mf-light:      #a9cee8;
-      --mf-white:      #ffffff;
-      --mf-yellow:     #f5c518;
+      --mf-navy: #003a64;
+      --mf-blue: #54a2d2;
+      --mf-light: #a9cee8;
+      --mf-white: #ffffff;
+      --mf-yellow: #f5c518;
+      --mf-green: #0ac36a;
+      --mf-red: #c0392b;
+      --mf-azzurro: #d3e0ea;
+      --mf-grigio: #f4f7fb;
+      --mf-bordo: #e1e9f0;
       --mf-font-title: 'Antonio', sans-serif;
-      --mf-font-body:  'DM Sans', sans-serif;
+      --mf-font-body: 'DM Sans', sans-serif;
     }
-
     body {
       font-family: var(--mf-font-body);
+      font-size: 17px;
+      line-height: 1.65;
       color: var(--mf-navy);
       background: var(--mf-white);
       -webkit-font-smoothing: antialiased;
     }
-
-    .mf-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    a { text-decoration: none; }
     img { max-width: 100%; display: block; }
-
-    /* ============================================================
-       URGENCY BAR FISSA
-       ============================================================ */
-    #mf-urgency-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 9999;
-      background: var(--mf-navy);
-      color: var(--mf-white);
-      text-align: center;
-      padding: 10px 20px;
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(84, 162, 210, 0.3);
-    }
-
-    #mf-urgency-cta {
-      color: var(--mf-light);
-      font-weight: 600;
-      border-bottom: 1px solid rgba(169, 206, 232, 0.4);
-      transition: color 0.2s ease;
-      white-space: nowrap;
-    }
-    #mf-urgency-cta:hover { color: var(--mf-white); border-bottom-color: var(--mf-white); }
-
-    /* ============================================================
-       COUNTDOWN
-       ============================================================ */
-    .mf-countdown {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    a { color: inherit; }
+    .mf-container { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+    section { padding: 88px 0; }
+    h1, h2, h3 {
       font-family: var(--mf-font-title);
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .mf-cd-unit {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-    }
-    .mf-cd-unit small {
-      font-size: 9px;
-      font-family: var(--mf-font-body);
-      margin-top: 3px;
-      font-weight: 400;
-      opacity: 0.65;
-      text-transform: uppercase;
-    }
-    .mf-cd-sep { opacity: 0.4; font-weight: 700; margin-top: -4px; }
-
-    /* ============================================================
-       ANIMAZIONI SCROLL
-       ============================================================ */
-    .mf-animate {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .mf-animate.is-visible { opacity: 1; transform: translateY(0); }
-
-    /* ============================================================
-       BOTTONI CTA
-       ============================================================ */
-    .mf-btn {
-      display: inline-block;
-      background: #0ac36a;
-      color: var(--mf-white);
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      font-weight: 600;
-      padding: 16px 36px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-      line-height: 1.2;
-    }
-    .mf-btn:hover {
-      background: #08a85a;
-      transform: scale(1.02);
-      box-shadow: 0 6px 24px rgba(84, 162, 210, 0.35);
-      color: var(--mf-white);
-    }
-    .mf-btn-large { font-size: 18px; padding: 20px 52px; }
-
-    .mf-btn-secondary {
-      display: inline-block;
-      background: transparent;
-      color: var(--mf-navy);
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 15px 28px;
-      border-radius: 6px;
-      border: 1px solid rgba(0, 58, 100, 0.35);
-      transition: all 0.3s ease;
-    }
-    .mf-btn-secondary:hover {
-      border-color: var(--mf-navy);
-      background: rgba(0, 58, 100, 0.06);
-      transform: scale(1.02);
-      color: var(--mf-navy);
-    }
-
-    /* ============================================================
-       HERO
-       ============================================================ */
-    .mf-hero {
-      background: var(--mf-white);
-      display: flex;
-      align-items: flex-start;
-      padding: 60px 0 64px;
-    }
-    .mf-hero h1 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.08;
-      letter-spacing: -0.5px;
-      max-width: 820px;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-    }
-    .mf-hero p {
-      font-family: var(--mf-font-body);
-      font-size: 19px;
-      color: var(--mf-navy);
-      max-width: 600px;
-      line-height: 1.65;
-      margin-bottom: 36px;
-    }
-    .mf-hero-sub {
-      display: block;
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      color: rgba(0, 58, 100, 0.55);
-      margin-top: 14px;
-    }
-
-    /* ============================================================
-       PROBLEMA
-       ============================================================ */
-    .mf-problema {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-problema h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(32px, 4.5vw, 52px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.1;
-      max-width: 700px;
-      margin-bottom: 28px;
-    }
-    .mf-problema p {
-      font-family: var(--mf-font-body);
-      font-size: 17px;
-      color: #1a3a52;
-      line-height: 1.75;
-      max-width: 680px;
-      margin-bottom: 16px;
-    }
-    .mf-problema .mf-headline2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      margin-top: 48px;
-      line-height: 1.2;
-    }
-
-    /* ============================================================
-       STORIA
-       ============================================================ */
-    .mf-storia {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-storia-inner {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 64px;
-      align-items: center;
-    }
-    .mf-storia h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 46px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.12;
-      margin-bottom: 24px;
-    }
-    .mf-storia p {
-      font-family: var(--mf-font-body);
-      font-size: 17px;
-      color: var(--mf-navy);
-      line-height: 1.75;
-      margin-bottom: 14px;
-    }
-    .mf-storia .mf-quote {
-      font-style: italic;
-      font-weight: 600;
-      color: var(--mf-navy);
-      border-left: 3px solid var(--mf-blue);
-      padding-left: 16px;
-      margin-top: 24px;
-    }
-    .mf-foto-placeholder {
-      background:
-        radial-gradient(ellipse at 30% 40%, rgba(84, 162, 210, 0.2) 0%, transparent 60%),
-        var(--mf-navy);
-      border-radius: 20px;
-      aspect-ratio: 4/5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: rgba(169, 206, 232, 0.5);
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      text-align: center;
-      padding: 32px;
-      box-shadow: 0 16px 48px rgba(0, 58, 100, 0.18);
-    }
-    .mf-foto-placeholder svg { opacity: 0.4; }
-
-    /* ============================================================
-       RECENSIONI INTERMEDIE
-       ============================================================ */
-    .mf-recensioni-mid {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-recensioni-mid h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      text-align: center;
-      margin-bottom: 52px;
-    }
-    .mf-recensioni-mid-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .mf-review-card {
-      background: var(--mf-white);
-      border: 1px solid rgba(0, 58, 100, 0.12);
-      border-radius: 16px;
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      box-shadow: 0 2px 16px rgba(0, 58, 100, 0.07);
-    }
-    .mf-review-quote {
-      display: none;
-    }
-    .mf-review-text {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-style: italic;
-      color: #334e68;
-      line-height: 1.7;
-      flex: 1;
-      order: 2;
-    }
-    .mf-review-author {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      order: 0;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(0, 58, 100, 0.1);
-    }
-    .mf-review-author strong {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--mf-navy);
-    }
-    .mf-review-author span {
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      color: #6b8296;
-    }
-    .mf-review-author-stars {
-      color: #f5a623;
-      font-size: 14px;
-      letter-spacing: 2px;
-      order: 1;
-    }
-
-    .mf-review-placeholder {
-      aspect-ratio: 4/3;
-      background: rgba(255, 255, 255, 0.05);
-      border: 2px dashed rgba(169, 206, 232, 0.25);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: rgba(169, 206, 232, 0.35);
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      text-align: center;
-      padding: 24px;
-      cursor: default;
-    }
-    .mf-review-placeholder-text {
-      font-family: var(--mf-font-body);
-      font-size: 12px;
-      color: rgba(169, 206, 232, 0.3);
-      max-width: 140px;
-      line-height: 1.4;
-    }
-
-    .mf-fase-video {
-      display: inline-block;
-      background: rgba(84, 162, 210, 0.15);
-      color: var(--mf-navy);
-      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 20px;
-      margin-left: 4px;
-      vertical-align: middle;
+      line-height: 1.15;
     }
-    .mf-fase-file {
-      display: inline-block;
-      background: rgba(0, 58, 100, 0.08);
-      color: var(--mf-navy);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 20px;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
-    .mf-bonus-list .mf-fase-video,
-    .mf-bonus-list .mf-fase-file {
-      background: var(--mf-white);
-    }
-    .mf-fase-meta {
+    h2 { font-size: clamp(30px, 4vw, 46px); }
+    .mf-centro { text-align: center; }
+    .mf-etichetta {
       display: block;
-      margin-top: 14px;
-      margin-bottom: 22px;
-    }
-    .mf-fase-img {
-      width: 100%;
-      height: 320px;
-      object-fit: contain;
-      background: var(--mf-white);
-      display: block;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(0, 58, 100, 0.12);
-    }
-    .mf-bonus-img {
-      width: 100%;
-      max-width: 320px;
-      height: 180px;
-      object-fit: contain;
-      background: var(--mf-white);
-      display: block;
-      border-radius: 10px;
-      margin-top: 12px;
-      margin-bottom: 12px;
-      margin-left: auto;
-      margin-right: auto;
-      box-shadow: 0 4px 16px rgba(0, 58, 100, 0.12);
-    }
-    .mf-bonus-media {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 16px;
-    }
-    .mf-fase-media {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      height: auto;
-      background: var(--mf-white);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(0, 58, 100, 0.12);
-      padding: 8px;
-      box-sizing: border-box;
-    }
-    .mf-fase-media-side { flex-direction: row; }
-    .mf-fase-media-col {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .mf-fase-media-col img {
-      width: 52px;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 58, 100, 0.18);
-      display: block;
-    }
-    .mf-fase-media-main {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      max-height: 280px;
-      object-fit: contain;
-      min-width: 0;
-      display: block;
-    }
-    .mf-fase-media-side .mf-fase-media-main {
-      width: auto;
-      height: 220px;
-      max-height: none;
-      flex: 1 1 0;
-    }
-    .mf-fase-media-vertical {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      height: auto;
-      background: var(--mf-white);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(0, 58, 100, 0.12);
-      padding: 8px;
-      box-sizing: border-box;
-    }
-    .mf-fase-media-row {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-      justify-content: center;
-    }
-    .mf-fase-media-row img {
-      width: 52px;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 58, 100, 0.18);
-      display: block;
-    }
-    .mf-fase-media-main-v {
-      flex: 1 1 auto;
-      width: 100%;
-      max-height: 280px;
-      object-fit: contain;
-      min-height: 0;
-      display: block;
-    }
-
-    /* ============================================================
-       FA PER TE SE
-       ============================================================ */
-    .mf-pertete {
-      background: var(--mf-white);
-      padding: 80px 0;
-    }
-    .mf-pertete h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(26px, 3.5vw, 40px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      margin-bottom: 32px;
-    }
-    .mf-pertete-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 680px;
-    }
-    .mf-pertete-list li {
-      font-family: var(--mf-font-body);
-      font-size: 18px;
-      color: var(--mf-navy);
-      line-height: 1.5;
-      padding-left: 32px;
-      position: relative;
-    }
-    .mf-pertete-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--mf-blue);
-      font-weight: 700;
-      font-size: 18px;
-    }
-
-    /* ============================================================
-       PROGRAMMA
-       ============================================================ */
-    .mf-programma {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-section-label {
-      font-family: var(--mf-font-body);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mf-blue);
-      margin-bottom: 12px;
-    }
-    .mf-programma h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 48px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-    .mf-programma-bridge {
-      font-family: var(--mf-font-body);
-      font-size: 18px;
-      color: var(--mf-navy);
-      line-height: 1.6;
-      max-width: 620px;
-      margin-bottom: 8px;
-    }
-    .mf-programma-intro {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--mf-blue);
-      margin-bottom: 56px;
-    }
-    .mf-fasi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0;
-    }
-    .mf-fase-item {
-      border-left: 3px solid var(--mf-light);
-      padding: 0 32px 36px 28px;
-      margin-bottom: 8px;
-      transition: border-color 0.3s ease;
-    }
-    .mf-fase-item:hover { border-left-color: var(--mf-blue); }
-    .mf-fase-numero {
-      font-family: var(--mf-font-body);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--mf-blue);
-      margin-bottom: 6px;
-    }
-    .mf-fase-titolo {
-      font-family: var(--mf-font-title);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--mf-navy);
-      margin-bottom: 8px;
-    }
-    .mf-fase-desc {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      color: #4a6578;
-      line-height: 1.6;
-    }
-    .mf-fase-desc ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 8px;
-    }
-    .mf-fase-desc ul li {
-      padding-left: 16px;
-      position: relative;
-      font-size: 14px;
-      color: #5a7080;
-      padding-bottom: 4px;
-    }
-    .mf-fase-desc ul li::before {
-      content: '·';
-      position: absolute;
-      left: 0;
-      color: var(--mf-blue);
-      font-weight: 700;
-    }
-    .mf-bonus-box {
-      background:
-        radial-gradient(ellipse at 20% 50%, rgba(84, 162, 210, 0.08) 0%, transparent 60%),
-        var(--mf-light);
-      border-radius: 16px;
-      padding: 40px;
-      margin-top: 56px;
-      border-left: 4px solid var(--mf-blue);
-    }
-    .mf-bonus-box h3 {
-      font-family: var(--mf-font-title);
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--mf-navy);
-      margin-bottom: 24px;
-    }
-    .mf-bonus-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0;
-      list-style: none;
-      padding: 0;
-    }
-    .mf-bonus-list li {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      color: var(--mf-navy);
-      padding: 12px 16px 12px 0;
-      border-bottom: 1px solid rgba(0, 58, 100, 0.1);
-      line-height: 1.5;
-    }
-    .mf-bonus-list li:nth-last-child(-n+2) { border-bottom: none; }
-    .mf-bonus-list li strong {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .mf-programma-cta {
-      text-align: center;
-      margin-top: 56px;
-    }
-
-    /* ============================================================
-       PRICING
-       ============================================================ */
-    .mf-pricing {
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(84, 162, 210, 0.05) 0%, transparent 55%),
-        var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-pricing-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-    .mf-pricing-header h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 48px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      margin-bottom: 8px;
-    }
-    .mf-pricing-subtitle {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--mf-blue);
-    }
-    .mf-pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      max-width: 760px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    .mf-card-plus, .mf-card-exclusive {
-      background: var(--mf-white);
-      border: 1px solid var(--mf-light);
-      border-radius: 16px;
-      padding: 36px 28px 40px;
-      position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-top: 16px;
-    }
-    .mf-card-plus:hover, .mf-card-exclusive:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 58, 100, 0.1);
-    }
-    .mf-card-premium {
-      background: var(--mf-white);
-      border: 1px solid var(--mf-light);
-      border-radius: 16px;
-      padding: 36px 28px 40px;
-      position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-top: 16px;
-    }
-    .mf-card-premium:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 58, 100, 0.1);
-    }
-    .mf-card-badge {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--mf-font-body);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 18px;
-      border-radius: 20px;
-      white-space: nowrap;
-      color: var(--mf-white);
-    }
-    .mf-card-badge--blue   { background: #0ac36a; }
-    .mf-card-badge--red    { background: #c0392b; font-size: 11px; }
-
-    .mf-card-label {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #c0392b;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .mf-card-premium .mf-card-label { color: #c0392b; }
-
-    /* Incontri personalizzati in evidenza nella card Premium */
-    .mf-card-evidenza { color: #c0392b; font-weight: 700; }
-
-    .mf-card-title {
-      font-family: var(--mf-font-title);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-    .mf-card-premium .mf-card-title { color: var(--mf-navy); }
-
-    .mf-card-target {
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      line-height: 1.55;
-      color: #6b8296;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--mf-light);
-    }
-    .mf-card-premium .mf-card-target {
-      color: #6b8296;
-      border-bottom-color: var(--mf-light);
-    }
-
-    .mf-card-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px 0;
-    }
-    .mf-card-list li {
-      font-family: var(--mf-font-body);
-      font-size: 14px;
-      color: #2a4a60;
-      padding: 7px 0 7px 22px;
-      position: relative;
-      line-height: 1.45;
-      border-bottom: 1px solid rgba(169, 206, 232, 0.3);
-    }
-    .mf-card-list li:last-child { border-bottom: none; }
-    .mf-card-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--mf-blue);
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .mf-card-premium .mf-card-list li {
-      color: #2a4a60;
-      border-bottom-color: rgba(169, 206, 232, 0.3);
-    }
-    .mf-card-premium .mf-card-list li::before { color: var(--mf-blue); }
-
-    .mf-price-old {
-      font-family: var(--mf-font-title);
-      font-size: 24px;
-      font-weight: 700;
-      color: #c0392b;
-      text-decoration: line-through;
-      margin-bottom: 2px;
-    }
-    .mf-card-premium .mf-price-old { color: #c0392b; }
-
-    /* Prezzo di listino: primo barrato, più piccolo e grigio */
-    .mf-price-old.mf-price-listino {
-      font-size: 18px;
-      color: #8a96a3;
-    }
-    .mf-card-premium .mf-price-old.mf-price-listino { color: #8a96a3; }
-
-    /* Scadenza del prezzo di lancio, sotto il prezzo */
-    .mf-price-scadenza {
-      font-family: var(--mf-font-body);
-      font-size: 14px;
-      font-weight: 600;
-      color: #c0392b;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
     /* Fasi del lancio: si vede solo il contenuto della fase in corso (lo decide lo script in fondo) */
     [data-fase]:not(.mf-fase-attiva) { display: none !important; }
 
-    .mf-price {
-      font-family: var(--mf-font-title);
-      font-size: 52px;
+    /* ===== BOTTONI ===== */
+    .mf-btn, .mf-card-btn {
+      display: inline-block;
+      background: var(--mf-green);
+      color: var(--mf-white);
+      font-size: 17px;
       font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1;
-      margin-bottom: 6px;
+      line-height: 1.2;
+      padding: 17px 34px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease;
     }
-    .mf-card-premium .mf-price { color: var(--mf-navy); }
+    .mf-btn:hover, .mf-card-btn:hover { background: #08a85a; }
+    .mf-btn-chiuso, .mf-btn-chiuso:hover { background: #d5dde3; color: #4d5e6b; cursor: not-allowed; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--mf-blue); outline-offset: 3px; }
 
-    .mf-price-rate {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      color: var(--mf-navy);
-      margin-bottom: 28px;
-      line-height: 1.4;
-    }
-    .mf-card-premium .mf-price-rate { color: var(--mf-navy); }
+    /* ===== 1. APERTURA ===== */
+    .mf-hero-inner { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; }
+    .mf-hero h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.1; margin-bottom: 22px; }
+    .mf-hero p { margin-bottom: 16px; max-width: 560px; }
+    .mf-hero .mf-date { font-size: 16px; font-weight: 700; margin: 22px 0; }
+    .mf-hero img { width: 100%; border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 58, 100, 0.16); }
 
-    .mf-card-btn {
-      display: block;
-      background: #0ac36a;
-      color: var(--mf-white);
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-      padding: 14px 24px;
-      border-radius: 6px;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-    .mf-card-btn:hover {
-      background: #08a85a;
-      transform: scale(1.02);
-      color: var(--mf-white);
-    }
+    /* ===== 2. RECENSIONI ===== */
+    .mf-recensioni-alto { background: var(--mf-azzurro); }
+    .mf-recensioni-alto h2, .mf-recensioni-tutte h2 { text-align: center; margin-bottom: 40px; }
+    .mf-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .mf-recensione { background: var(--mf-white); border-radius: 16px; padding: 26px 24px; }
+    .mf-recensione strong { display: block; font-size: 16px; }
+    .mf-recensione span { display: block; font-size: 14px; line-height: 1.4; color: #4a6578; }
+    .mf-stelle { color: #f5b301; font-size: 17px; letter-spacing: 3px; margin: 8px 0 10px; line-height: 1; }
+    .mf-recensione p { font-size: 15.5px; font-style: italic; }
 
-    /* ============================================================
-       CHI SIAMO
-       ============================================================ */
-    .mf-chisiamo {
-      background: var(--mf-navy);
-      padding: 90px 0;
-    }
-    .mf-chisiamo-inner {
+    /* ===== 3. MODULI ===== */
+    .mf-programma h2 { margin-bottom: 12px; }
+    .mf-moduli { margin-top: 28px; }
+    .mf-modulo { border: 1px solid var(--mf-bordo); border-radius: 14px; margin-bottom: 14px; }
+    .mf-modulo summary {
       display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 64px;
+      grid-template-columns: 44px 330px 1fr 24px;
+      gap: 22px;
       align-items: center;
-    }
-    .mf-chisiamo h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 700;
-      color: var(--mf-yellow);
-      margin-bottom: 24px;
-    }
-    .mf-chisiamo p {
-      font-family: var(--mf-font-body);
-      font-size: 17px;
-      color: var(--mf-white);
-      line-height: 1.75;
-      max-width: 580px;
-      margin-bottom: 14px;
-    }
-    .mf-chisiamo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--mf-yellow);
-      color: var(--mf-navy);
-      font-family: var(--mf-font-body);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 20px;
-      margin-top: 16px;
-    }
-
-    /* ============================================================
-       URGENZA FINALE
-       ============================================================ */
-    .mf-urgenza-finale {
-      background: var(--mf-white);
-      padding: 110px 0;
-      text-align: center;
-    }
-    .mf-urgenza-finale h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 5vw, 58px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.08;
-      max-width: 680px;
-      margin: 0 auto 24px;
-    }
-    .mf-urgenza-finale .mf-countdown {
-      font-size: 36px;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin: 28px auto;
-      color: var(--mf-navy);
-      display: flex;
-    }
-    .mf-urgenza-finale .mf-cd-unit {
-      background: rgba(0, 58, 100, 0.06);
-      border-radius: 10px;
-      padding: 10px 16px;
-      min-width: 64px;
-      gap: 4px;
-    }
-    .mf-urgenza-finale .mf-cd-unit small { font-size: 11px; opacity: 0.6; }
-    .mf-urgenza-finale .mf-cd-sep { font-size: 32px; margin-top: 4px; opacity: 0.3; color: var(--mf-navy); }
-    .mf-urgenza-finale p {
-      font-family: var(--mf-font-body);
-      font-size: 17px;
-      color: var(--mf-navy);
-      max-width: 540px;
-      margin: 0 auto 40px;
-      line-height: 1.65;
-    }
-
-    /* ============================================================
-       RECENSIONI FINALI — griglia 3x3
-       ============================================================ */
-    .mf-recensioni-finali {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-recensioni-finali h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      text-align: center;
-      margin-bottom: 52px;
-    }
-    .mf-review-card-light {
-      background: var(--mf-white);
-      border: 1px solid rgba(0, 58, 100, 0.1);
-      border-radius: 16px;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 2px 12px rgba(0, 58, 100, 0.06);
-    }
-    .mf-review-stars {
-      color: #f5a623;
-      font-size: 16px;
-      letter-spacing: 2px;
-      order: 1;
-    }
-    .mf-review-text-light {
-      font-family: var(--mf-font-body);
-      font-size: 14px;
-      color: #334e68;
-      line-height: 1.7;
-      flex: 1;
-      order: 2;
-    }
-    .mf-review-name-light {
-      order: 0;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(0, 58, 100, 0.08);
-    }
-    .mf-review-name-light strong {
-      font-family: var(--mf-font-body);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--mf-navy);
-    }
-
-    .mf-recensioni-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-    .mf-recensione-img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      border: 1px solid var(--mf-light);
-      box-shadow: 0 2px 14px rgba(0, 58, 100, 0.07);
-      display: block;
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-      object-fit: cover;
-    }
-    .mf-recensione-img:hover {
-      box-shadow: 0 8px 28px rgba(0, 58, 100, 0.14);
-      transform: translateY(-2px);
-    }
-    .mf-review-placeholder-light {
-      aspect-ratio: 4/3;
-      background: rgba(0, 58, 100, 0.04);
-      border: 2px dashed rgba(0, 58, 100, 0.12);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: rgba(0, 58, 100, 0.25);
-      font-family: var(--mf-font-body);
-      font-size: 12px;
-      text-align: center;
-      padding: 20px;
-    }
-
-    /* ============================================================
-       CTA FINALE
-       ============================================================ */
-    .mf-cta-finale {
-      background: var(--mf-white);
-      padding: 110px 0;
-      text-align: center;
-    }
-    .mf-cta-finale h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 5vw, 58px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.08;
-      max-width: 680px;
-      margin: 0 auto 16px;
-    }
-    .mf-cta-finale p {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      color: var(--mf-navy);
-      margin-bottom: 44px;
-    }
-    .mf-cta-buttons {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* ============================================================
-       FAQ
-       ============================================================ */
-    .mf-faq {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-faq h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 48px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      text-align: center;
-      margin-bottom: 52px;
-    }
-    .mf-faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .mf-faq-item {
-      border-bottom: 1px solid var(--mf-light);
-    }
-    .mf-faq-item:first-child {
-      border-top: 1px solid var(--mf-light);
-    }
-    .mf-faq-item summary {
-      font-family: var(--mf-font-body);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--mf-navy);
-      padding: 22px 40px 22px 0;
+      padding: 20px 24px;
       cursor: pointer;
       list-style: none;
-      position: relative;
-      line-height: 1.4;
     }
-    .mf-faq-item summary::-webkit-details-marker { display: none; }
-    .mf-faq-item summary::after {
+    .mf-modulo summary::-webkit-details-marker { display: none; }
+    .mf-modulo-num {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--mf-yellow);
+      border-radius: 10px;
+      font-family: var(--mf-font-title);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .mf-modulo h3 { font-size: 20px; line-height: 1.3; }
+    .mf-modulo-risultato { font-size: 16px; line-height: 1.5; }
+    .mf-modulo summary::after, .mf-faq summary::after {
       content: '+';
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      font-weight: 300;
-      color: var(--mf-blue);
-      transition: transform 0.25s ease;
-      line-height: 1;
-    }
-    .mf-faq-item[open] summary::after {
-      content: '−';
-    }
-    .mf-faq-item summary:hover { color: var(--mf-blue); }
-    .mf-faq-answer {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      color: #3a5a72;
-      line-height: 1.75;
-      padding: 0 40px 24px 0;
-      max-width: 680px;
-    }
-
-    /* ============================================================
-       COSA CAMBIA (prima / dopo)
-       ============================================================ */
-    .mf-cambia {
-      background:
-        radial-gradient(ellipse at 15% 20%, rgba(84, 162, 210, 0.12) 0%, transparent 55%),
-        rgba(169, 206, 232, 0.18);
-      padding: 90px 0;
-    }
-    .mf-cambia h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 46px);
-      font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.12;
-      margin-bottom: 40px;
-    }
-    .mf-cambia-tabella {
-      background: var(--mf-white);
-      border-radius: 16px;
-      box-shadow: 0 2px 16px rgba(0, 58, 100, 0.07);
-      overflow: hidden;
-    }
-    .mf-cambia-riga {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid rgba(0, 58, 100, 0.08);
-    }
-    .mf-cambia-riga:last-child { border-bottom: none; }
-    .mf-cambia-riga > div {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      line-height: 1.55;
-      padding: 20px 28px;
-    }
-    .mf-cambia-oggi { color: #6b8296; }
-    .mf-cambia-dopo {
-      color: var(--mf-navy);
-      font-weight: 500;
-      border-left: 3px solid var(--mf-blue);
-    }
-    /* Intestazioni "Oggi" / "Dopo il percorso": grandi e ben visibili */
-    .mf-cambia-intestazione { background: rgba(169, 206, 232, 0.3); }
-    .mf-cambia-intestazione > div {
-      font-family: var(--mf-font-title);
       font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding-top: 18px;
-      padding-bottom: 18px;
-    }
-    .mf-cambia-intestazione .mf-cambia-oggi { color: #4a6578; }
-    .mf-cambia-intestazione .mf-cambia-dopo { color: var(--mf-navy); }
-
-    /* ============================================================
-       OBIEZIONI
-       ============================================================ */
-    .mf-obiezioni {
-      background: var(--mf-white);
-      padding: 90px 0;
-    }
-    .mf-obiezioni h2 {
-      font-family: var(--mf-font-title);
-      font-size: clamp(30px, 4vw, 46px);
-      font-weight: 700;
-      color: var(--mf-navy);
+      line-height: 1;
+      color: var(--mf-blue);
       text-align: center;
-      margin-bottom: 52px;
     }
-    .mf-obiezioni-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-    .mf-obiezione {
-      border: 1px solid rgba(0, 58, 100, 0.12);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: 0 2px 16px rgba(0, 58, 100, 0.07);
+    .mf-modulo[open] summary::after, .mf-faq details[open] summary::after { content: '\2212'; }
+    .mf-anteprima { padding: 4px 24px 26px; }
+    .mf-anteprima p { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .mf-anteprima-video { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .mf-anteprima-video img { height: 130px; width: auto; }
+    .mf-anteprima img { border-radius: 8px; border: 1px solid var(--mf-bordo); }
+    .mf-anteprima-file { max-height: 340px; width: auto; margin: 0 auto; }
+
+    /* ===== 4. PREZZI ===== */
+    .mf-pricing { background: var(--mf-grigio); }
+    .mf-pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 40px auto 0; }
+    .mf-card-plus, .mf-card-premium {
+      background: var(--mf-white);
+      border: 1px solid var(--mf-bordo);
+      border-radius: 18px;
+      padding: 34px 30px;
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
     }
-    .mf-obiezione h3 {
+    .mf-card-premium { border: 2px solid var(--mf-green); }
+    .mf-card-sopra { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--mf-red); margin-bottom: 8px; }
+    .mf-pricing h3 { font-size: 26px; margin-bottom: 10px; }
+    .mf-card-target { font-size: 16px; line-height: 1.5; margin-bottom: 16px; }
+    .mf-pricing ul { list-style: none; margin-bottom: 26px; flex: 1; }
+    .mf-pricing li { position: relative; padding: 6px 0 6px 28px; font-size: 16px; line-height: 1.45; }
+    .mf-pricing li::before { content: '\2713'; position: absolute; left: 2px; color: var(--mf-green); font-weight: 700; }
+    .mf-price { font-family: var(--mf-font-title); font-size: 54px; font-weight: 700; line-height: 1.1; }
+    .mf-price-rate { font-size: 16px; margin: 6px 0 20px; }
+    .mf-pricing-iva { text-align: center; margin-top: 32px; }
+    .mf-pricing-iva a { font-weight: 700; }
+
+    /* ===== LIBRO IN OMAGGIO ===== */
+    .mf-libro { background: var(--mf-yellow); padding: 64px 0; }
+    .mf-libro-inner { display: grid; grid-template-columns: 200px 1fr; gap: 52px; align-items: center; max-width: 900px; margin: 0 auto; }
+    .mf-libro img { width: 200px; border-radius: 6px; box-shadow: 0 14px 32px rgba(0, 58, 100, 0.32); }
+    .mf-libro h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 16px; }
+    .mf-libro p + p { margin-top: 12px; }
+
+    /* ===== 5. GARANZIA ===== */
+    .mf-garanzia-inner { display: grid; grid-template-columns: 150px 1fr; gap: 44px; align-items: center; max-width: 960px; margin: 0 auto; }
+    .mf-garanzia-tondo {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: var(--mf-yellow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-family: var(--mf-font-title);
-      font-size: 24px;
       font-weight: 700;
-      color: var(--mf-navy);
-      line-height: 1.2;
-      margin-bottom: 16px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      font-size: 22px;
     }
-    .mf-obiezione p {
-      font-family: var(--mf-font-body);
-      font-size: 16px;
-      color: var(--mf-navy);
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
-    .mf-obiezione blockquote {
-      margin-top: auto;
-      padding: 16px 0 0 16px;
-      border-left: 3px solid var(--mf-blue);
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-style: italic;
-      color: #334e68;
-      line-height: 1.6;
-    }
-    .mf-obiezione blockquote cite {
-      display: block;
-      margin-top: 8px;
-      font-style: normal;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--mf-navy);
-    }
+    .mf-garanzia-tondo b { font-size: 56px; line-height: 1; }
+    .mf-garanzia h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 14px; }
+    .mf-garanzia ul { margin: 10px 0 14px 22px; }
+    .mf-garanzia li { padding: 3px 0; }
 
-    /* Risultato di ogni modulo del programma */
-    .mf-fase-risultato {
-      font-family: var(--mf-font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--mf-navy);
-      line-height: 1.55;
-      margin-bottom: 8px;
-    }
+    /* ===== 6. CHI SIAMO ===== */
+    .mf-chisiamo { background: var(--mf-navy); color: var(--mf-white); }
+    .mf-chisiamo-inner { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: center; }
+    .mf-chisiamo h2 { margin-bottom: 18px; }
+    .mf-chisiamo p + p { margin-top: 12px; }
+    .mf-chisiamo img { width: 100%; border-radius: 18px; }
+    .mf-chisiamo .mf-etichetta { color: var(--mf-light); }
 
-    @media (max-width: 768px) {
-      .mf-cambia, .mf-obiezioni { padding: 64px 0; }
-      .mf-cambia-intestazione { display: none !important; }
-      .mf-cambia-riga { grid-template-columns: 1fr; }
-      .mf-cambia-riga > div { padding: 14px 20px; }
-      .mf-cambia-oggi { padding-bottom: 4px !important; }
-      .mf-cambia-oggi::before,
-      .mf-cambia-dopo::before {
-        display: block;
-        font-family: var(--mf-font-title);
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        margin-bottom: 4px;
-      }
-      .mf-cambia-oggi::before { content: 'Oggi'; color: #4a6578; }
-      .mf-cambia-dopo::before { content: 'Dopo il percorso'; color: var(--mf-navy); }
-      .mf-cambia-dopo { margin: 0 20px 14px; padding: 10px 14px !important; border-left: 3px solid var(--mf-blue); }
-      .mf-obiezioni-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Bottoni a carrello chiuso: grigi e non cliccabili */
-    .mf-btn-chiuso,
-    .mf-btn-chiuso:hover {
-      background: #d5dde3 !important;
-      border-color: #d5dde3 !important;
-      color: #5a6b78 !important;
-      cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
-    /* ============================================================
-       DIVIDER
-       ============================================================ */
-    .mf-divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(169,206,232,0.4), transparent);
-      margin: 0;
-    }
-
-    /* ============================================================
-       RESPONSIVE — MOBILE
-       ============================================================ */
-    /* ============================================================
-       FOOTER
-       ============================================================ */
-    .mf-footer {
-      background: var(--mf-navy);
-      border-top: 1px solid rgba(169, 206, 232, 0.12);
-      padding: 32px 0;
-      text-align: center;
-    }
-    .mf-footer-brand {
+    /* ===== 7. DOMANDE ===== */
+    .mf-faq h2 { text-align: center; margin-bottom: 36px; }
+    .mf-faq details { border: 1px solid var(--mf-bordo); border-radius: 14px; margin: 0 auto 14px; max-width: 900px; }
+    .mf-faq summary {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 20px 26px;
+      cursor: pointer;
+      list-style: none;
       font-family: var(--mf-font-title);
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--mf-white);
-      margin-bottom: 8px;
+      line-height: 1.35;
+      text-transform: uppercase;
     }
-    .mf-footer p {
-      font-family: var(--mf-font-body);
-      font-size: 13px;
-      color: rgba(169, 206, 232, 0.6);
-      line-height: 1.8;
-    }
-    .mf-footer a {
-      color: rgba(169, 206, 232, 0.6);
-      text-decoration: none;
-    }
+    .mf-faq summary::-webkit-details-marker { display: none; }
+    .mf-faq details p { padding: 0 26px 22px; font-size: 16.5px; }
 
+    /* ===== TUTTE LE RECENSIONI ===== */
+    .mf-recensioni-tutte { background: var(--mf-grigio); }
+    .mf-colonne { columns: 3; column-gap: 20px; }
+    .mf-colonne .mf-recensione { break-inside: avoid; margin-bottom: 20px; border: 1px solid var(--mf-bordo); }
+
+    /* ===== 8. CHIUSURA ===== */
+    .mf-cta-finale { background: var(--mf-azzurro); text-align: center; }
+    .mf-cta-finale p { margin: 14px 0 26px; font-weight: 600; }
+    .mf-footer { background: var(--mf-navy); color: var(--mf-light); padding: 40px 0; font-size: 14px; }
+    .mf-footer-brand { font-family: var(--mf-font-title); font-size: 19px; font-weight: 700; color: var(--mf-white); }
+
+    /* ===== TABLET E TELEFONO ===== */
     @media (max-width: 900px) {
-      .mf-storia-inner,
-      .mf-chisiamo-inner {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      .mf-storia-inner .mf-foto-placeholder,
-      .mf-chisiamo-inner .mf-foto-placeholder {
-        max-width: 320px;
-        margin: 0 auto;
-      }
-      .mf-fasi-grid { grid-template-columns: 1fr; }
-      .mf-bonus-list { grid-template-columns: 1fr; }
-      .mf-bonus-list li:nth-last-child(-n+2) { border-bottom: 1px solid rgba(0,58,100,0.1); }
-      .mf-bonus-list li:last-child { border-bottom: none; }
+      .mf-hero-inner, .mf-chisiamo-inner { grid-template-columns: 1fr; gap: 36px; }
+      .mf-hero img, .mf-chisiamo img { max-width: 420px; margin: 0 auto; }
+      .mf-tre { grid-template-columns: 1fr; }
+      .mf-colonne { columns: 2; }
+      .mf-modulo summary { grid-template-columns: 44px 1fr 24px; gap: 6px 16px; }
+      .mf-modulo-num { grid-row: 1 / 3; align-self: start; }
+      .mf-modulo h3 { grid-column: 2; }
+      .mf-modulo-risultato { grid-column: 2; grid-row: 2; }
+      .mf-modulo summary::after { grid-column: 3; grid-row: 1 / 3; }
     }
-
-    @media (max-width: 768px) {
+    @media (max-width: 680px) {
       .mf-container { padding: 0 20px; }
-
-      .mf-hero { min-height: auto; padding: 40px 0 48px; align-items: flex-start; }
-      .mf-hero h1 { font-size: 32px; }
-      .mf-hero p { font-size: 16px; margin-bottom: 24px; }
-
-      .mf-problema, .mf-storia, .mf-programma, .mf-pricing,
-      .mf-chisiamo, .mf-urgenza-finale, .mf-cta-finale,
-      .mf-recensioni-finali, .mf-recensioni-mid { padding: 64px 0; }
-
-      .mf-pricing-grid { grid-template-columns: 1fr; gap: 32px; }
-      .mf-card-plus, .mf-card-exclusive, .mf-card-premium { margin-top: 0; }
-
-      .mf-urgenza-finale .mf-countdown { font-size: 24px; }
-      .mf-urgenza-finale .mf-cd-unit { min-width: 48px; padding: 8px 10px; }
-
-      .mf-recensioni-grid { grid-template-columns: repeat(2, 1fr); }
-      .mf-recensioni-mid-grid { grid-template-columns: 1fr; }
-
-      .mf-fase-img { height: 240px; }
-      .mf-bonus-img { height: 150px; }
-
-      /* Quadranti fase: immagini leggermente più compatte su mobile */
-      .mf-fase-media, .mf-fase-media-vertical { padding: 6px; gap: 6px; }
-      .mf-fase-media-main { max-height: 220px; }
-      .mf-fase-media-side .mf-fase-media-main { height: 180px; }
-      .mf-fase-media-main-v { max-height: 220px; }
-
-      .mf-cta-buttons { flex-direction: column; align-items: stretch; }
-      .mf-cta-buttons .mf-btn,
-      .mf-cta-buttons .mf-btn-secondary { text-align: center; }
-
-      #mf-urgency-bar { font-size: 11px; padding: 8px 12px; gap: 6px; }
-    }
-
-    @media (max-width: 480px) {
-      .mf-recensioni-grid { grid-template-columns: 1fr; }
-      .mf-btn, .mf-btn-large { padding: 16px 24px; font-size: 16px; }
-      .mf-bonus-box { padding: 28px 20px; }
+      section { padding: 56px 0; }
+      .mf-hero { padding-top: 36px; }
+      .mf-pricing-grid { grid-template-columns: 1fr; }
+      .mf-card-plus, .mf-card-premium { padding: 28px 22px; }
+      .mf-card-btn { width: 100%; text-align: center; }
+      .mf-colonne { columns: 1; }
+      .mf-libro-inner, .mf-garanzia-inner { grid-template-columns: 1fr; gap: 26px; }
+      .mf-libro img { width: 160px; }
+      .mf-modulo summary { padding: 18px 16px; }
+      .mf-anteprima { padding: 4px 16px 20px; }
+      .mf-anteprima-video img { height: 110px; }
+      .mf-faq summary { padding: 18px; font-size: 18px; }
+      .mf-faq details p { padding: 0 18px 20px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ============================================================
-       URGENCY BAR FISSA
-       ============================================================ -->
-  <div id="mf-urgency-bar">
-    <span data-fase="prima">⏳ Le iscrizioni aprono domenica 1 novembre</span>
-    <span data-fase="vantaggio">⏳ Miglior prezzo di sempre fino a martedì 3 novembre alle 23:59</span>
-    <span data-fase="pieno">⏳ Le iscrizioni chiudono giovedì 5 novembre alle 23:59</span>
-    &mdash; <span class="mf-countdown"></span>
-    &mdash; <a href="#mf-pricing" id="mf-urgency-cta"><span data-fase="prima">Scopri le opzioni &rarr;</span><span data-fase="vantaggio pieno">Iscriviti ora &rarr;</span></a>
-  </div>
-
-  <!-- ============================================================
-       SEZIONE 1 — HERO (Rettiliano: minaccia + protezione)
-       ============================================================ -->
+  <!-- 1. APERTURA -->
   <section class="mf-hero">
-    <div class="mf-container">
-      <h1>Costruisci la tua serenità economica in meno di 20 minuti a settimana</h1>
-      <p><strong style="text-transform: uppercase;">Il tuo budget a prova di bomba</strong> è il metodo che ti aiuta a gestire i soldi che guadagni e a risparmiare per i tuoi progetti con tre semplici abitudini.</p>
-      <a href="#mf-pricing" class="mf-btn mf-btn-large">
-        Sì, voglio iniziare &rarr;
-      </a>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEZIONE 2+3 — PROBLEMA + STORIA
-       ============================================================ -->
-  <section class="mf-storia mf-animate">
-    <div class="mf-container">
-      <div class="mf-storia-inner">
-        <div>
-          <h2>Sai qual è il problema?</h2>
-          <p>Gli stipendi non crescono mai e i prezzi aumentano di continuo.</p>
-          <p>Provi a stare dietro alle spese ma ti perdi i pezzi.<br>
-          Non riesci mai a risparmiare quanto vorresti.<br>
-          E basta un imprevisto per mandare tutto all'aria.</p>
-          <p class="mf-quote">Non ti manca la volontà. Ti manca un metodo.</p>
-          <p>E non è colpa tua. Nessuno te l'ha mai insegnato.</p>
-          <p>Ci siamo passati anche noi, poi abbiamo capito che quello che succede intorno a noi non possiamo controllarlo, ma il modo in cui gestiamo i soldi sì.</p>
-        </div>
-        <img src="foto-storia.jpg" alt="Dora e Davide" style="width:100%;border-radius:16px;display:block;">
+    <div class="mf-container mf-hero-inner">
+      <div>
+        <span class="mf-etichetta">Il Tuo Budget a Prova di Bomba</span>
+        <h1>Costruisci la tua serenità economica in meno di 20 minuti a settimana</h1>
+        <p>Provi a stare dietro alle spese ma ti perdi i pezzi. Non riesci mai a risparmiare quanto vorresti. E basta un imprevisto per mandare tutto all'aria.</p>
+        <p><strong>Non ti manca la volontà. Ti manca un metodo.</strong></p>
+        <p class="mf-date" data-fase="prima">Iscrizioni aperte da martedì 29 dicembre alle 18 a domenica 3 gennaio alle 23:59</p>
+        <p class="mf-date" data-fase="libro aperto">Iscrizioni aperte fino a domenica 3 gennaio alle 23:59</p>
+        <p class="mf-date" data-fase="chiuso">Le iscrizioni sono chiuse</p>
+        <a data-fase="prima libro aperto" href="#mf-pricing" class="mf-btn">Sì, voglio iniziare &rarr;</a>
       </div>
+      <img src="foto-chisiamo.jpg" alt="Dora e Davide davanti al computer">
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 3b — COSA CAMBIA (Limbico: il "dopo" desiderato)
-       ============================================================ -->
-  <section class="mf-cambia mf-animate">
+  <!-- 2. LE RECENSIONI IN ALTO -->
+  <section class="mf-recensioni-alto">
     <div class="mf-container">
-      <h2>Ecco cosa cambia quando hai un metodo</h2>
-      <div class="mf-cambia-tabella">
-        <div class="mf-cambia-riga mf-cambia-intestazione">
-          <div class="mf-cambia-oggi">Oggi</div>
-          <div class="mf-cambia-dopo">Dopo il percorso</div>
+      <h2>Ci siamo riusciti noi e con noi più di 200 persone</h2>
+      <div class="mf-tre">
+        <div class="mf-recensione">
+          <strong>Corinna</strong>
+          <span>mamma di un figlio universitario</span>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;Questo mese pagherò le tasse universitarie di mio figlio senza intaccare lo stipendio, e farò il tagliando alla macchina senza dover contare i centesimi.&rdquo;</p>
         </div>
-        <div class="mf-cambia-riga">
-          <div class="mf-cambia-oggi">A fine mese ti chiedi dove sono finiti i soldi.</div>
-          <div class="mf-cambia-dopo">Sai dove va ogni euro e risparmi per i tuoi progetti.</div>
+        <div class="mf-recensione">
+          <strong>Giulia C.</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;Oggi finalmente partiamo per il Giappone e rifaremo anche il nostro bagno. I due desideri che avevamo l'anno scorso sono realtà.&rdquo;</p>
         </div>
-        <div class="mf-cambia-riga">
-          <div class="mf-cambia-oggi">Provi a stare dietro alle spese ma ti perdi i pezzi.</div>
-          <div class="mf-cambia-dopo">Bastano pochi minuti a settimana e hai tutto sotto controllo.</div>
-        </div>
-        <div class="mf-cambia-riga">
-          <div class="mf-cambia-oggi">Basta un imprevisto e salta tutto.</div>
-          <div class="mf-cambia-dopo">Hai un fondo di emergenza che ti protegge e ti dà serenità.</div>
-        </div>
-        <div class="mf-cambia-riga">
-          <div class="mf-cambia-oggi">Ti tocca rimandare sempre i tuoi progetti.</div>
-          <div class="mf-cambia-dopo">Hai un piano e una data precisa per realizzarli.</div>
+        <div class="mf-recensione">
+          <strong>Federica</strong>
+          <span>48 anni · lavoratrice dipendente e mamma di 3 bambini</span>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;Sono finalmente consapevole di entrate e spese, risparmio come mai avrei sperato e nemmeno le bollette killer mi hanno spaventato.&rdquo;</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 4 — 3 RECENSIONI (Limbico puro: emozione e identificazione)
-       ============================================================ -->
-  <section class="mf-recensioni-mid mf-animate">
+  <!-- 3. I MODULI (le anteprime si aprono con un clic) -->
+  <section class="mf-programma">
     <div class="mf-container">
-      <h2>Noi ci siamo riusciti e insieme a noi più di 200 persone.</h2>
-      <div class="mf-recensioni-mid-grid">
-        <!-- Sostituisci questi placeholder con gli screenshot reali delle recensioni -->
-        <div class="mf-review-card">
-          <div class="mf-review-quote">&ldquo;</div>
-          <p class="mf-review-text">Dora e Davide hanno creato un percorso utile, divertente e pratico. Ho aspettato a lasciare la recensione per dare un'opinione più affidabile e confermo quanto avevo pensato fin dall'inizio: tutti dovrebbero farlo! Sono finalmente consapevole di entrate e spese, risparmio come mai avrei sperato e nemmeno le bollette killer mi hanno spaventato.</p>
-          <div class="mf-review-author">
-            <strong>Federica</strong>
-            <span>48 anni · lavoratrice dipendente e mamma di 3 bambini</span>
+      <h2>Cosa ottieni con Il Tuo Budget a Prova di Bomba</h2>
+      <p>18 videolezioni, 5 moduli, un risultato per ognuno.</p>
+      <div class="mf-moduli">
+        <details class="mf-modulo">
+          <summary>
+            <span class="mf-modulo-num">1</span>
+            <h3>Scopri dove vanno i tuoi soldi</h3>
+            <span class="mf-modulo-risultato">Sai dove vanno i tuoi soldi ogni mese e hai il controllo sulle tue spese.</span>
+          </summary>
+          <div class="mf-anteprima">
+            <p>Videolezioni + Foglio di lavoro Traccia Spese</p>
+            <div class="mf-anteprima-video">
+              <img src="Fase1-Video-1.png" alt="Anteprima videolezione 1" loading="lazy">
+              <img src="Fase1-Video-2.png" alt="Anteprima videolezione 2" loading="lazy">
+              <img src="Fase1-Video-3.png" alt="Anteprima videolezione 3" loading="lazy">
+            </div>
+            <img src="Fase1-Stana-le-tue-spese.png" alt="Anteprima: Foglio di lavoro Traccia Spese" class="mf-anteprima-file" loading="lazy">
           </div>
-          <div class="mf-review-author-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="mf-review-card">
-          <div class="mf-review-quote">&ldquo;</div>
-          <p class="mf-review-text">Ho seguito un percorso individuale con Davide e Dora per imparare a gestire al meglio la mia finanza personale e quella del mio business. Sono sempre stati presenti, disponibili. L'investimento è valso ogni centesimo: grazie ai loro insegnamenti riesco a risparmiare ogni mese somme significative, sia a livello personale che nella gestione del mio business.</p>
-          <div class="mf-review-author">
-            <strong>Veronica</strong>
-            <span>32 anni · Partita IVA</span>
+        </details>
+        <details class="mf-modulo">
+          <summary>
+            <span class="mf-modulo-num">2</span>
+            <h3>Costruisci il tuo budget a prova di bomba</h3>
+            <span class="mf-modulo-risultato">Hai il tuo primo budget e inizi a risparmiare per i tuoi progetti.</span>
+          </summary>
+          <div class="mf-anteprima">
+            <p>Videolezioni + File Budget</p>
+            <div class="mf-anteprima-video">
+              <img src="Fase2-Video-1.png" alt="Anteprima videolezione 1" loading="lazy">
+              <img src="Fase2-Video-2.png" alt="Anteprima videolezione 2" loading="lazy">
+              <img src="Fase2-Video-3.png" alt="Anteprima videolezione 3" loading="lazy">
+              <img src="Fase2-Video-4.png" alt="Anteprima videolezione 4" loading="lazy">
+              <img src="Fase2-Video-5.png" alt="Anteprima videolezione 5" loading="lazy">
+              <img src="Fase2-Video-6.png" alt="Anteprima videolezione 6" loading="lazy">
+            </div>
+            <img src="Fase2-BUDGET.png" alt="Anteprima: File Budget" class="mf-anteprima-file" loading="lazy">
           </div>
-          <div class="mf-review-author-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="mf-review-card">
-          <div class="mf-review-quote">&ldquo;</div>
-          <p class="mf-review-text">Incontrarvi per me ha fatto davvero la differenza. Per la prima volta sto risparmiando qualcosa: ho un minuscolo fondo emergenze e un piccolo fondo risparmi. Questo mese pagherò le tasse universitarie di mio figlio senza intaccare lo stipendio, e farò il tagliando alla macchina senza dover contare i centesimi. Mi sembra già un grosso passo.</p>
-          <div class="mf-review-author">
-            <strong>Corinna</strong>
-            <span>mamma di un figlio universitario</span>
+        </details>
+        <details class="mf-modulo">
+          <summary>
+            <span class="mf-modulo-num">3</span>
+            <h3>Dai un salvadanaio a ogni progetto</h3>
+            <span class="mf-modulo-risultato">I tuoi risparmi sono separati dai soldi di tutti i giorni e divisi per obiettivi.</span>
+          </summary>
+          <div class="mf-anteprima">
+            <p>Videolezioni + File Salvadanai Personalizzabile</p>
+            <div class="mf-anteprima-video">
+              <img src="Fase4-Video-1.png" alt="Anteprima videolezione 1" loading="lazy">
+              <img src="Fase4-Video-2.png" alt="Anteprima videolezione 2" loading="lazy">
+              <img src="Fase4-Video-3.png" alt="Anteprima videolezione 3" loading="lazy">
+              <img src="Fase4-Video-4.png" alt="Anteprima videolezione 4" loading="lazy">
+            </div>
+            <img src="Fase4-Accantonamenti.png" alt="Anteprima: File Salvadanai Personalizzabile" class="mf-anteprima-file" loading="lazy">
           </div>
-          <div class="mf-review-author-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
+        </details>
+        <details class="mf-modulo">
+          <summary>
+            <span class="mf-modulo-num">4</span>
+            <h3>Il tuo scudo contro gli imprevisti</h3>
+            <span class="mf-modulo-risultato">Hai un piano chiaro per costruire o rinforzare il tuo fondo di emergenza.</span>
+          </summary>
+          <div class="mf-anteprima">
+            <p>Videolezioni + Foglio di lavoro Fondo di Emergenza</p>
+            <div class="mf-anteprima-video">
+              <img src="Fase3-Video-1.png" alt="Anteprima videolezione 1" loading="lazy">
+            </div>
+            <img src="Fase3-Fondo-Emergenza.png" alt="Anteprima: Foglio di lavoro Fondo di Emergenza" class="mf-anteprima-file" loading="lazy">
+          </div>
+        </details>
+        <details class="mf-modulo">
+          <summary>
+            <span class="mf-modulo-num">5</span>
+            <h3>Allena la testa a scegliere meglio</h3>
+            <span class="mf-modulo-risultato">Sai cosa succede nella tua mente prima di spendere e decidi meglio.</span>
+          </summary>
+          <div class="mf-anteprima">
+            <p>Videolezioni + Foglio di lavoro Pensieri ed Emozioni</p>
+            <div class="mf-anteprima-video">
+              <img src="Fase5-Video-1.png" alt="Anteprima videolezione 1" loading="lazy">
+              <img src="Fase5-Video-2.png" alt="Anteprima videolezione 2" loading="lazy">
+            </div>
+            <img src="Fase5-Mindset.png" alt="Anteprima: Foglio di lavoro Pensieri ed Emozioni" class="mf-anteprima-file" loading="lazy">
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 4b — FA PER TE SE (Transizione limbico → neocorteccia)
-       ============================================================ -->
-  <section class="mf-pertete mf-animate">
-    <div class="mf-container">
-      <h2>Questo percorso fa per te se:</h2>
-      <ul class="mf-pertete-list">
-        <li>Fai fatica a risparmiare o vorresti risparmiare di più</li>
-        <li>A fine mese non sai dove sono finiti i soldi</li>
-        <li>Hai già provato con app, quaderni o file Excel ma ti perdi sempre qualcosa</li>
-        <li>Vuoi costruire un fondo di emergenza o rinforzare quello che hai</li>
-        <li>Vuoi realizzare i tuoi progetti, come una casa, un viaggio o un cambiamento, senza rimandarli sempre</li>
-        <li>Vuoi vivere con più tranquillità economica e soprattutto mentale</li>
-        <li>Vuoi un metodo semplice, senza tecnicismi, che puoi applicare da subito</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEZIONE 5 — PROGRAMMA (Neocorteccia: logica e metodo)
-       ============================================================ -->
-  <section class="mf-programma mf-animate">
-    <div class="mf-container">
-      <h2>Cosa trovi dentro Il Tuo Budget a Prova di Bomba</h2>
-      <p class="mf-programma-intro">16 videolezioni incluse in tutte le opzioni</p>
-
-      <div class="mf-fasi-grid">
-        <div class="mf-fase-item">
-          <div class="mf-fase-numero">Modulo 1</div>
-          <div class="mf-fase-titolo">Scopri dove vanno i tuoi soldi</div>
-          <div class="mf-fase-desc">
-            <p class="mf-fase-risultato">Alla fine di questo modulo sai dove vanno i tuoi soldi ogni mese e hai il controllo sulle tue spese.</p>
-            Metti le basi per organizzare le spese mensili.
-            <div class="mf-fase-meta"><span class="mf-fase-video">3 videolezioni</span> + <span class="mf-fase-file">📄 Foglio di lavoro Traccia Spese</span></div>
-          </div>
-          <div class="mf-fase-media">
-            <div class="mf-fase-media-col">
-              <img src="Fase1-Video-1.png" alt="Video 1">
-              <img src="Fase1-Video-2.png" alt="Video 2">
-              <img src="Fase1-Video-3.png" alt="Video 3">
-            </div>
-            <img src="Fase1-Stana-le-tue-spese.png" alt="Foglio di lavoro Traccia Spese" class="mf-fase-media-main">
-          </div>
-        </div>
-        <div class="mf-fase-item">
-          <div class="mf-fase-numero">Modulo 2</div>
-          <div class="mf-fase-titolo">Costruisci il tuo budget a prova di bomba</div>
-          <div class="mf-fase-desc">
-            <p class="mf-fase-risultato">Alla fine di questo modulo hai il tuo primo budget e inizi a risparmiare per i tuoi progetti.</p>
-            Impari a risparmiare in modo costante, mese dopo mese, con il nostro metodo e i nostri strumenti.
-            <div class="mf-fase-meta"><span class="mf-fase-video">6 videolezioni</span> + <span class="mf-fase-file">📄 File Budget</span></div>
-          </div>
-          <div class="mf-fase-media">
-            <div class="mf-fase-media-col">
-              <img src="Fase2-Video-1.png" alt="Video 1">
-              <img src="Fase2-Video-2.png" alt="Video 2">
-              <img src="Fase2-Video-3.png" alt="Video 3">
-            </div>
-            <img src="Fase2-BUDGET.png" alt="File Budget" class="mf-fase-media-main">
-            <div class="mf-fase-media-col">
-              <img src="Fase2-Video-4.png" alt="Video 4">
-              <img src="Fase2-Video-5.png" alt="Video 5">
-              <img src="Fase2-Video-6.png" alt="Video 6">
-            </div>
-          </div>
-        </div>
-        <div class="mf-fase-item">
-          <div class="mf-fase-numero">Modulo 3</div>
-          <div class="mf-fase-titolo">Dai un salvadanaio a ogni progetto</div>
-          <div class="mf-fase-desc">
-            <p class="mf-fase-risultato">Alla fine di questo modulo i tuoi risparmi sono separati dai soldi di tutti i giorni, divisi per obiettivi e sai dove tenerli.</p>
-            Con il nostro metodo dei salvadanai digitali tieni traccia dei tuoi progressi e scegli lo strumento migliore dove tenere i risparmi.
-            <div class="mf-fase-meta"><span class="mf-fase-video">4 videolezioni</span> + <span class="mf-fase-file">📄 File Salvadanai Personalizzabile</span></div>
-          </div>
-          <div class="mf-fase-media-vertical">
-            <div class="mf-fase-media-row">
-              <img src="Fase4-Video-1.png" alt="Video 1">
-              <img src="Fase4-Video-2.png" alt="Video 2">
-              <img src="Fase4-Video-3.png" alt="Video 3">
-              <img src="Fase4-Video-4.png" alt="Video 4">
-            </div>
-            <img src="Fase4-Accantonamenti.png" alt="File Salvadanai Personalizzabile" class="mf-fase-media-main-v">
-          </div>
-        </div>
-        <div class="mf-fase-item">
-          <div class="mf-fase-numero">Modulo 4</div>
-          <div class="mf-fase-titolo">Il tuo scudo contro gli imprevisti</div>
-          <div class="mf-fase-desc">
-            <p class="mf-fase-risultato">Alla fine di questo modulo hai un piano chiaro per costruire o rinforzare il tuo fondo di emergenza.</p>
-            Quella base di risparmi per le spese impreviste che ti fa dormire sonni tranquilli.
-            <div class="mf-fase-meta"><span class="mf-fase-video">1 videolezione</span> + <span class="mf-fase-file">📄 Foglio di lavoro Fondo di Emergenza</span></div>
-          </div>
-          <div class="mf-fase-media mf-fase-media-side">
-            <img src="Fase3-Video-1.png" alt="Video 1" class="mf-fase-media-main">
-            <img src="Fase3-Fondo-Emergenza.png" alt="Foglio di lavoro Fondo di Emergenza" class="mf-fase-media-main">
-          </div>
-        </div>
-        <div class="mf-fase-item" style="grid-column: 1 / -1; max-width: 560px;">
-          <div class="mf-fase-numero">Modulo 5</div>
-          <div class="mf-fase-titolo">Allena la testa a scegliere meglio</div>
-          <div class="mf-fase-desc">
-            <p class="mf-fase-risultato">Alla fine di questo modulo sai cosa succede nella tua mente prima di spendere e inizi a prendere decisioni migliori con i soldi.</p>
-            Il metodo e gli strumenti sono fondamentali. Ma lo è altrettanto la mentalità. Per questo ti insegniamo il nostro metodo RPEAR.
-            <div class="mf-fase-meta"><span class="mf-fase-video">2 videolezioni</span> + <span class="mf-fase-file">📄 Foglio di lavoro Pensieri ed Emozioni</span></div>
-          </div>
-          <div class="mf-fase-media">
-            <div class="mf-fase-media-col">
-              <img src="Fase5-Video-1.png" alt="Video 1">
-              <img src="Fase5-Video-2.png" alt="Video 2">
-            </div>
-            <img src="Fase5-Mindset.png" alt="Foglio di lavoro Pensieri ed Emozioni" class="mf-fase-media-main">
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEZIONE 5b — OBIEZIONI (Neocorteccia: risposte + prove reali)
-       ============================================================ -->
-  <section class="mf-obiezioni mf-animate">
-    <div class="mf-container">
-      <h2>Forse stai pensando che&hellip;</h2>
-      <div class="mf-obiezioni-grid">
-        <div class="mf-obiezione">
-          <h3>&ldquo;Non ho tempo. Ho già mille cose da fare.&rdquo;</h3>
-          <p>Ti bastano meno di 20 minuti a settimana.</p>
-          <p>Le videolezioni durano 10-15 minuti e il file è già pronto da usare. E hai un anno intero per seguire il percorso con i tuoi tempi.</p>
-          <blockquote>&ldquo;È stato come una serie tv. Un video dietro l'altro.&rdquo;<cite>Simona</cite></blockquote>
-        </div>
-        <div class="mf-obiezione">
-          <h3>&ldquo;Non voglio fare una vita di rinunce.&rdquo;</h3>
-          <p>Nemmeno noi.</p>
-          <p>Questo metodo non ti toglie le cose che ami. <strong>Ti aiuta proprio a far andare i soldi in quella direzione.</strong></p>
-          <blockquote>&ldquo;Oggi finalmente partiamo per il Giappone e rifaremo anche il nostro bagno. I due desideri che avevamo l'anno scorso sono realtà.&rdquo;<cite>Giulia C.</cite></blockquote>
-        </div>
-        <div class="mf-obiezione">
-          <h3>&ldquo;Il problema è lo stipendio, non come lo gestisco.&rdquo;</h3>
-          <p>Quello che fa veramente la differenza è il modo in cui gestisci.</p>
-          <blockquote>&ldquo;Vivo sola con due figlie e ho uno stipendio nella media. Finalmente riesco a risparmiare e a rimanere in carreggiata.&rdquo;<cite>Lorena</cite></blockquote>
-        </div>
-        <div class="mf-obiezione">
-          <h3>&ldquo;Mi piacerebbe, ma adesso non posso spendere questa cifra.&rdquo;</h3>
-          <p>Puoi pagare in 3 rate senza interessi e in meno di 2 mesi ti ripaghi l'investimento con quello che risparmi.</p>
-          <blockquote>&ldquo;Ora riesco a mettere nel mio salvadanaio tanti soldi, soldi che non credevo nemmeno di avere.&rdquo;<cite>Alexa</cite></blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEZIONE 6 — PRICING (Neocorteccia: confronto opzioni)
-       ============================================================ -->
+  <!-- 4. I PREZZI -->
   <section class="mf-pricing" id="mf-pricing">
     <div class="mf-container">
-      <div class="mf-pricing-header">
-        <h2>Scegli il percorso giusto per te</h2>
-        <p class="mf-pricing-subtitle" data-fase="prima">Le iscrizioni aprono domenica 1 novembre. Fino alle 23:59 di martedì 3 novembre puoi iscriverti al miglior prezzo di sempre.</p>
-        <p class="mf-pricing-subtitle" data-fase="vantaggio">Miglior prezzo di sempre fino alle 23:59 di martedì 3 novembre. Le iscrizioni chiudono giovedì 5 novembre alle 23:59 e non riapriranno a breve.</p>
-        <p class="mf-pricing-subtitle" data-fase="pieno">Le iscrizioni chiudono giovedì 5 novembre alle 23:59 e non riapriranno a breve.</p>
-        <p class="mf-pricing-subtitle" data-fase="chiuso">Le iscrizioni sono chiuse. Riapriranno a gennaio 2027.</p>
+      <div class="mf-centro">
+        <span class="mf-etichetta">Due versioni</span>
+        <h2>Vuoi farlo in autonomia o insieme a noi?</h2>
       </div>
+      <div class="mf-pricing-grid">
 
-      <div class="mf-pricing-grid mf-animate-group">
-
-        <!-- CARD PLUS -->
-        <div class="mf-card-plus mf-animate-child">
-          <span class="mf-card-label">PLUS</span>
-          <div class="mf-card-title">Il Tuo Budget a Prova di Bomba</div>
-          <p class="mf-card-target">Per chi vuole mettere ordine nei suoi soldi in autonomia, con i suoi tempi</p>
-          <ul class="mf-card-list">
-            <li>16 videolezioni semplici, da seguire quando vuoi</li>
-            <li>File Budget e Traccia Spese</li>
-            <li>File Salvadanai Personalizzabile</li>
-            <li>5 fogli di lavoro pratici per applicare subito quello che impari</li>
-            <li>Assistenza email 3 mesi</li>
+        <div class="mf-card-plus">
+          <div class="mf-card-sopra">In autonomia · <span class="mf-card-label">Plus</span></div>
+          <h3>Il metodo in autonomia</h3>
+          <p class="mf-card-target">Per chi vuole mettere ordine nei suoi soldi in autonomia, con i suoi tempi.</p>
+          <ul>
+            <li>18 videolezioni semplici</li>
+            <li>File Budget, Traccia Spese e Salvadanai</li>
+            <li>5 fogli di lavoro pratici</li>
+            <li>Assistenza WhatsApp ed email 12 mesi</li>
+            <li data-fase="prima libro">Il nostro libro in omaggio se ti iscrivi entro il 31 dicembre</li>
           </ul>
-          <div data-fase="prima vantaggio">
-            <div class="mf-price">147&euro;</div>
-            <div class="mf-price-scadenza">Prezzo valido solo fino a martedì 3 novembre alle 23:59</div>
-            <div class="mf-price-rate">Oppure <strong>3 rate da 49&euro; senza interessi</strong><br>Meno di 2&euro; al giorno</div>
-          </div>
-          <div data-fase="pieno chiuso">
-            <div class="mf-price">187&euro;</div>
-            <div class="mf-price-rate">Oppure <strong>3 rate da 62,33&euro; senza interessi</strong><br>Circa 2&euro; al giorno</div>
-          </div>
-          <span class="mf-card-btn mf-btn-chiuso">Iscrizioni chiuse</span>
+          <div class="mf-price">187&euro;</div>
+          <p class="mf-price-rate">Oppure 3 rate da 62,33&euro; senza interessi</p>
+          <a data-fase="libro aperto" href="https://esmerise.com/maleducatifinanziari/register?p=6185" class="mf-card-btn">Sì, voglio iniziare &rarr;</a>
+          <span data-fase="prima" class="mf-card-btn mf-btn-chiuso">Apre martedì 29 dicembre alle 18</span>
+          <span data-fase="chiuso" class="mf-card-btn mf-btn-chiuso">Iscrizioni chiuse</span>
         </div>
 
-        <!-- CARD PREMIUM — in evidenza -->
-        <div class="mf-card-premium mf-animate-child">
-          <span class="mf-card-label">PREMIUM</span>
-          <div class="mf-card-title">Il Tuo Budget a Prova di Bomba</div>
-          <p class="mf-card-target">Per chi vuole essere seguito da noi passo dopo passo, con il budget e i salvadanai</p>
-          <ul class="mf-card-list">
-            <li><strong class="mf-card-evidenza">2 incontri personalizzati</strong> di 1 ora con noi (online) per creare insieme il tuo budget e i tuoi salvadanai</li>
-            <li>16 videolezioni semplici, da seguire quando vuoi</li>
-            <li>File Budget e Traccia Spese personalizzato</li>
-            <li>File Salvadanai Personalizzabile</li>
-            <li>5 fogli di lavoro pratici per applicare subito quello che impari</li>
-            <li>Assistenza WhatsApp + email 12 mesi</li>
+        <div class="mf-card-premium">
+          <div class="mf-card-sopra">Insieme a noi · <span class="mf-card-label">Premium</span></div>
+          <h3>Il metodo accompagnato</h3>
+          <p class="mf-card-target">Per chi desidera una soluzione più su misura e una guida passo dopo passo.</p>
+          <ul>
+            <li>2 incontri di 1 ora con noi, online</li>
+            <li>Il primo lo prenoti subito dopo l'acquisto</li>
+            <li>Tutto il corso, con il file personalizzato</li>
+            <li>Assistenza WhatsApp ed email 12 mesi</li>
+            <li data-fase="prima libro">Il nostro libro in omaggio se ti iscrivi entro il 31 dicembre</li>
           </ul>
-          <div data-fase="prima vantaggio">
-            <div class="mf-price">297&euro;</div>
-            <div class="mf-price-scadenza">Prezzo valido solo fino a martedì 3 novembre alle 23:59</div>
-            <div class="mf-price-rate">Oppure <strong>3 rate da 99&euro; senza interessi</strong><br>Meno di 4&euro; al giorno</div>
-          </div>
-          <div data-fase="pieno chiuso">
-            <div class="mf-price">337&euro;</div>
-            <div class="mf-price-rate">Oppure <strong>3 rate da 112,33&euro; senza interessi</strong><br>Meno di 4&euro; al giorno</div>
-          </div>
-          <span class="mf-card-btn mf-btn-chiuso">Iscrizioni chiuse</span>
+          <div class="mf-price">337&euro;</div>
+          <p class="mf-price-rate">Oppure 3 rate da 112,33&euro; senza interessi</p>
+          <a data-fase="libro aperto" href="https://esmerise.com/maleducatifinanziari/register?p=8274" class="mf-card-btn">Sì, voglio iniziare &rarr;</a>
+          <span data-fase="prima" class="mf-card-btn mf-btn-chiuso">Apre martedì 29 dicembre alle 18</span>
+          <span data-fase="chiuso" class="mf-card-btn mf-btn-chiuso">Iscrizioni chiuse</span>
         </div>
 
       </div>
+      <!-- Il link apre WhatsApp con il messaggio già scritto -->
+      <p class="mf-pricing-iva">Hai la partita IVA? <a href="https://wa.me/393758374013?text=Vorrei%20prenotare%20una%20call%20perch%C3%A9%20ho%20la%20partita%20IVA." target="_blank" rel="noopener">Prenota una call conoscitiva</a></p>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 7 — CHI SIAMO (Rinforzo fiducia)
-       ============================================================ -->
-  <section class="mf-chisiamo mf-animate">
+  <!-- LIBRO IN OMAGGIO (sparisce da solo dopo il 31 dicembre alle 23:59) -->
+  <section class="mf-libro" data-fase="prima libro">
     <div class="mf-container">
-      <div class="mf-chisiamo-inner">
+      <div class="mf-libro-inner">
+        <img src="foto-libro.jpg" alt="Copertina del libro Maleducati Finanziari">
         <div>
-          <h2>Chi siamo</h2>
-          <p>Siamo Dora e Davide, educatori finanziari certificati AIEF e autori del libro <em>"Maleducati Finanziari"</em>.</p>
-          <p>Dieci anni fa eravamo esattamente dove sei tu ora. Senza un metodo per gestire i nostri soldi.</p>
-          <p>Abbiamo studiato, sperimentato, sbagliato. E alla fine ne abbiamo costruito uno che funziona davvero nella vita reale.</p>
-          <p>Poi abbiamo deciso di insegnare questo metodo a chi ne aveva bisogno, perché purtroppo in Italia nessuno insegna educazione finanziaria davvero.</p>
-          <p>Oggi centinaia di persone lo stanno già usando per costruire la loro serenità economica e vogliamo che anche tu abbia questa possibilità.</p>
-          <span class="mf-chisiamo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Educatori Finanziari Certificati AIEF
-          </span>
+          <h2>Il nostro libro in omaggio se ti iscrivi entro il 31 dicembre</h2>
+          <p>Con Plus o Premium ricevi una copia di <strong>"Maleducati Finanziari. Perché spendi come spendi e come usare i soldi per stare meglio"</strong>, spedita direttamente al tuo indirizzo.</p>
+          <p>Le iscrizioni restano aperte fino al 3 gennaio, ma il libro è solo per chi si iscrive entro giovedì 31 dicembre alle 23:59.</p>
         </div>
-        <img src="foto-chisiamo.jpg" alt="Dora e Davide — Maleducati Finanziari" style="width:100%;border-radius:16px;display:block;">
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE FAQ
-       ============================================================ -->
-  <section class="mf-faq mf-animate">
+  <!-- 5. LA GARANZIA (parole della masterclass del 27 dicembre) -->
+  <section class="mf-garanzia">
+    <div class="mf-container">
+      <div class="mf-garanzia-inner">
+        <div class="mf-garanzia-tondo"><b>12</b>mesi</div>
+        <div>
+          <h2>Soddisfatti o rimborsati</h2>
+          <p>Dal momento in cui ti iscrivi hai 12 mesi per:</p>
+          <ul>
+            <li>seguire le videolezioni</li>
+            <li>fare il budget e tracciare le spese con il nostro metodo per almeno 3 mesi consecutivi</li>
+            <li>scriverci per dubbi o chiarimenti</li>
+            <li>prenotare e partecipare agli incontri individuali con noi, se hai scelto Premium</li>
+          </ul>
+          <p>Se hai seguito il percorso e rispettato queste condizioni ma non hai ottenuto risultati, <strong>ti rimborsiamo l'intero importo che hai pagato.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CHI SIAMO -->
+  <section class="mf-chisiamo">
+    <div class="mf-container mf-chisiamo-inner">
+      <div>
+        <span class="mf-etichetta">Chi siamo</span>
+        <h2>Siamo Dora e Davide</h2>
+        <p>Educatori finanziari certificati AIEF e autori del libro "Maleducati Finanziari".</p>
+        <p>Dieci anni fa eravamo esattamente dove sei tu ora, senza un metodo per gestire i nostri soldi. Abbiamo studiato, sperimentato, sbagliato. E alla fine ne abbiamo costruito uno che funziona davvero nella vita reale.</p>
+      </div>
+      <img src="foto-storia.jpg" alt="Dora e Davide, Maleducati Finanziari">
+    </div>
+  </section>
+
+  <!-- 7. DOMANDE FREQUENTI -->
+  <section class="mf-faq">
     <div class="mf-container">
       <h2>Domande frequenti</h2>
-      <div class="mf-faq-list">
-
-        <details class="mf-faq-item">
-          <summary>Funziona anche per chi parte da zero?</summary>
-          <p class="mf-faq-answer">Sì, perché "Il Tuo Budget a Prova di Bomba" è un percorso che parte dalle basi e ti guida passo passo finché il metodo non diventa parte di te.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>E se ho già un mio metodo?</summary>
-          <p class="mf-faq-answer">Se il tuo metodo funziona, tienilo. Ma se usi un'app, un quaderno o un file Excel e ti perdi sempre qualcosa, qui trovi un metodo completo che regge nel tempo. Dal budget al risparmio per obiettivi.<br><br><em>"Avevo provato tante app, il Kakebo, ma alla fine mi perdevo sempre qualcosa. Adesso finalmente i conti tornano."</em> (Antonio)</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>Quanto tempo ho per concludere il percorso?</summary>
-          <p class="mf-faq-answer">Hai a disposizione un anno intero. Le videolezioni durano 10-15 minuti e puoi seguirle quando vuoi. Se scegli Premium fissi gli incontri con noi in base alle tue disponibilità.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>Come posso pagare?</summary>
-          <p class="mf-faq-answer">Puoi pagare con bancomat (carta di debito), carta di credito o carta prepagata.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>Posso pagare a rate?</summary>
-          <p class="mf-faq-answer">Sì, in 3 rate senza interessi con Klarna. Puoi pagare con carta, ma non con carta prepagata.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>Non sono amante della tecnologia, posso partecipare lo stesso senza perdermi?</summary>
-          <p class="mf-faq-answer">Il percorso è pensato per tutti. Il nostro file è molto facile da usare, ma se proprio non ti senti a tuo agio trovi anche le istruzioni e i fogli di lavoro da stampare per fare tutto con carta e penna.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>E se ho già fatto una consulenza a pagamento con voi?</summary>
-          <p class="mf-faq-answer">Puoi iscriverti al percorso pagando solo la differenza. Contattaci e ti spieghiamo come fare.</p>
-        </details>
-
-        <details class="mf-faq-item">
-          <summary>Dopo il percorso che succede?</summary>
-          <p class="mf-faq-answer">Ti porti a casa il metodo per risparmiare tutti i mesi, controllare le spese e realizzare i tuoi progetti. Mese dopo mese puoi continuare a usare il metodo in autonomia perché avrai imparato tutto quello che serve per gestire le tue finanze. E se hai domande puoi scriverci quando vuoi per avere le risposte che ti servono.</p>
-        </details>
-
-      </div>
+      <details>
+        <summary>Funziona anche per chi parte da zero?</summary>
+        <p>Sì, perché "Il Tuo Budget a Prova di Bomba" è un percorso che parte dalle basi e ti guida passo passo finché il metodo non diventa parte di te.</p>
+      </details>
+      <details>
+        <summary>E se ho già un mio metodo?</summary>
+        <p>Se il tuo metodo funziona, tienilo. Ma se usi un'app, un quaderno o un file Excel e ti perdi sempre qualcosa, qui trovi un metodo completo che regge nel tempo. Dal budget al risparmio per obiettivi.<br><br><em>"Avevo provato tante app e file gratuiti, ma alla fine mi perdevo sempre qualcosa. Adesso finalmente i conti tornano."</em> (Antonio)</p>
+      </details>
+      <details>
+        <summary>Funziona anche con entrate irregolari?</summary>
+        <p>Sì. Il budget si fa ogni mese, quindi parti dalle entrate di quel mese e decidi dove mandarle. Se vuoi costruirlo insieme a noi c'è la versione Premium: partiamo dalla tua situazione, con le tue entrate, le tue spese e i tuoi progetti.</p>
+      </details>
+      <details>
+        <summary>Come posso pagare?</summary>
+        <p>In un'unica soluzione con bancomat (carta di debito), carta di credito o carta prepagata.<br><br>Oppure in 3 rate senza interessi con Klarna. Per le rate la carta prepagata non è accettata.</p>
+      </details>
+      <details>
+        <summary>Dopo il percorso che succede?</summary>
+        <p>Ti porti a casa il metodo per risparmiare tutti i mesi, controllare le spese e realizzare i tuoi progetti. Mese dopo mese puoi continuare a usare il metodo in autonomia perché avrai imparato tutto quello che serve per gestire le tue finanze. E se hai domande puoi scriverci quando vuoi per avere le risposte che ti servono.</p>
+      </details>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 8 — URGENZA FINALE (Rettiliano + countdown)
-       ============================================================ -->
-  <section class="mf-urgenza-finale">
-    <div class="mf-container">
-      <h2 data-fase="prima">Le iscrizioni aprono domenica 1 novembre</h2>
-      <h2 data-fase="vantaggio">Il miglior prezzo di sempre scade martedì 3 novembre alle 23:59</h2>
-      <h2 data-fase="pieno">Le iscrizioni chiudono giovedì 5 novembre alle 23:59</h2>
-      <div class="mf-countdown"></div>
-      <p data-fase="prima">
-        Da domenica puoi iscriverti e fino alle 23:59 di martedì 3 novembre trovi il miglior prezzo di sempre.
-      </p>
-      <p data-fase="vantaggio">
-        Dopo quella data i prezzi tornano pieni: 187&euro;, 277&euro; e 337&euro;.<br>
-        Se stai aspettando il momento giusto, <strong>questo è il momento giusto.</strong>
-      </p>
-      <p data-fase="pieno">
-        Dopo quella data le iscrizioni chiudono e non riapriranno a breve.<br>
-        Se stai aspettando il momento giusto, <strong>questo è il momento giusto.</strong>
-      </p>
-      <span class="mf-btn mf-btn-large mf-btn-chiuso">
-        Iscrizioni chiuse
-      </span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEZIONE 9 — 9 RECENSIONI (Prova sociale massiva)
-       ============================================================ -->
-  <section class="mf-recensioni-finali mf-animate">
+  <!-- TUTTE LE RECENSIONI -->
+  <section class="mf-recensioni-tutte">
     <div class="mf-container">
       <h2>Ecco quello che dicono le persone di noi e del percorso</h2>
-      <div class="mf-recensioni-grid">
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho deciso di iscrivermi al percorso perché volevo imparare a gestire le mie finanze. Sono sempre stata una con "le mani bucate", pensavo di essere una frana con i soldi e che era per questo che non riuscivo mai a mettere da parte nulla. Arrivavo a fine mese con il collo tirato, con 10€ sul conto. Ora faccio il budget tutti i mesi, lo rispetto e riesco a mettere nel mio salvadanaio tanti soldi, soldi che non credevo nemmeno di avere. Consiglio vivamente questo percorso, vi farà diventare più organizzati e sparirà anche l'ansia. Non penserete più a quanti giorni mancano alla paga. Vivrete molto più tranquilli.</em></p>
-          <div class="mf-review-name-light"><strong>Alexa</strong></div>
+      <div class="mf-colonne">
+        <div class="mf-recensione">
+          <strong>Federica</strong>
+          <span>48 anni · lavoratrice dipendente e mamma di 3 bambini</span>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Dora e Davide hanno creato un percorso utile, divertente e pratico. Ho aspettato a lasciare la recensione per dare un'opinione più affidabile e confermo quanto avevo pensato fin dall'inizio: tutti dovrebbero farlo! Sono finalmente consapevole di entrate e spese, risparmio come mai avrei sperato e nemmeno le bollette killer mi hanno spaventato.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho acquistato il percorso e volevo complimentarmi con voi per l'utilità dei contenuti e la vostra chiarezza nelle spiegazioni. In famiglia siamo 4. Io e mio marito abbiamo due stipendi nella media. Oggi abbiamo fatto il budget con le vostre indicazioni e ci siamo resi conto di quanti soldi sfuggivano al nostro controllo. Abbiamo pianificato il nostro risparmio e sono sicura che riusciremo a rispettare il budget. Grazie davvero, con spiegazioni chiare e strumenti facili da usare ci avete regalato una nuova prospettiva!</em></p>
-          <div class="mf-review-name-light"><strong>Elisa</strong></div>
+        <div class="mf-recensione">
+          <strong>Veronica</strong>
+          <span>32 anni · Partita IVA</span>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho seguito un percorso individuale con Davide e Dora per imparare a gestire al meglio la mia finanza personale e quella del mio business. Sono sempre stati presenti, disponibili. L'investimento è valso ogni centesimo: grazie ai loro insegnamenti riesco a risparmiare ogni mese somme significative, sia a livello personale che nella gestione del mio business.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Mi sono iscritto perché non riuscivo mai a mettere da parte niente. Adesso con il metodo di Dora e Davide riesco a risparmiare più di 300 € al mese. Ho sempre poco tempo e avevo paura di non ruscire a stare dietro a tutto, ma una delle cose più belle è che riesco a fare tutto in meno di mezzora a settimana. Percorso straconsigliato!</em></p>
-          <div class="mf-review-name-light"><strong>Matteo</strong></div>
+        <div class="mf-recensione">
+          <strong>Corinna</strong>
+          <span>mamma di un figlio universitario</span>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Incontrarvi per me ha fatto davvero la differenza. Per la prima volta sto risparmiando qualcosa: ho un minuscolo fondo emergenze e un piccolo fondo risparmi. Questo mese pagherò le tasse universitarie di mio figlio senza intaccare lo stipendio, e farò il tagliando alla macchina senza dover contare i centesimi. Mi sembra già un grosso passo.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho iniziato questo percorso per tenere d'occhio le mie spese visto che vivo sola con due figlie e ho uno stipendio nella media. Ho imparato molto bene a capire dove vanno i soldi, finalmente riesco a risparmiare e a rimanere in carreggiata. Dora e Davide sono stati davvero preziosi e mi hanno dato un metodo chiaro per gestire le mie finanze. Ritrovarmi a gestire da sola una casa, anche se ho 47 anni, mi spaventava. Ora sono molto più tranquilla grazie ai loro consigli e a quello che ho imparato.</em></p>
-          <div class="mf-review-name-light"><strong>Lorena</strong></div>
+        <div class="mf-recensione">
+          <strong>Alexa</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho deciso di iscrivermi al percorso perché volevo imparare a gestire le mie finanze. Sono sempre stata una con "le mani bucate", pensavo di essere una frana con i soldi e che era per questo che non riuscivo mai a mettere da parte nulla. Arrivavo a fine mese con il collo tirato, con 10€ sul conto. Ora faccio il budget tutti i mesi, lo rispetto e riesco a mettere nel mio salvadanaio tanti soldi, soldi che non credevo nemmeno di avere. Consiglio vivamente questo percorso, vi farà diventare più organizzati e sparirà anche l'ansia. Non penserete più a quanti giorni mancano alla paga. Vivrete molto più tranquilli.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho scelto di partecipare per vedere se sarei riuscita a gestire meglio i miei soldi. In particolare non riuscivo a dire no a certe piccole spese, che a fine mese mi mettevano in seria difficoltà. Mi è piaciuto che potevo pagare in tre rate senza interessi, poi il modo di comunicare di Dora e Davide, sempre chiari nelle spiegazioni. Molto utili i file per la gestione di entrate e spese. Mi è piaciuta anche la parte sul rapporto emotivo che abbiamo coi soldi.</em></p>
-          <div class="mf-review-name-light"><strong>Silvia</strong></div>
+        <div class="mf-recensione">
+          <strong>Elisa</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho acquistato il percorso e volevo complimentarmi con voi per l'utilità dei contenuti e la vostra chiarezza nelle spiegazioni. In famiglia siamo 4. Io e mio marito abbiamo due stipendi nella media. Oggi abbiamo fatto il budget con le vostre indicazioni e ci siamo resi conto di quanti soldi sfuggivano al nostro controllo. Abbiamo pianificato il nostro risparmio e sono sicura che riusciremo a rispettare il budget. Grazie davvero, con spiegazioni chiare e strumenti facili da usare ci avete regalato una nuova prospettiva!</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Dora e Davide mi hanno fornito strumenti e consigli per gestire al meglio i miei soldi. Alla fine del percorso ho raggiunto i risultati che speravo: ho imparato a gestire i miei soldi e finalmente riesco a risparmiare. Consiglio il loro percorso a chiunque vuole migliorare la propria situazione economica.</em></p>
-          <div class="mf-review-name-light"><strong>Vanessa</strong></div>
+        <div class="mf-recensione">
+          <strong>Matteo</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Mi sono iscritto perché non riuscivo mai a mettere da parte niente. Adesso con il metodo di Dora e Davide riesco a risparmiare più di 300 € al mese. Ho sempre poco tempo e avevo paura di non ruscire a stare dietro a tutto, ma una delle cose più belle è che riesco a fare tutto in meno di mezzora a settimana. Percorso straconsigliato!</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Mi è piaciuto moltissimo il vostro percorso, poiché spiegate concetti a volte difficili in maniera chiara ed esaustiva. Grazie per tutto quello che fate.</em></p>
-          <div class="mf-review-name-light"><strong>Emanuele</strong></div>
+        <div class="mf-recensione">
+          <strong>Lorena</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho iniziato questo percorso per tenere d'occhio le mie spese visto che vivo sola con due figlie e ho uno stipendio nella media. Ho imparato molto bene a capire dove vanno i soldi, finalmente riesco a risparmiare e a rimanere in carreggiata. Dora e Davide sono stati davvero preziosi e mi hanno dato un metodo chiaro per gestire le mie finanze. Ritrovarmi a gestire da sola una casa, anche se ho 47 anni, mi spaventava. Ora sono molto più tranquilla grazie ai loro consigli e a quello che ho imparato.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>È un percorso che si riesce ad applicare benissimo perché ti impegna in piccoli step che messi insieme ti creano un sistema che funziona e te ne accorgi quando l'hai montato. Finalmente riesco a mettere da parte per i miei progetti e per questo vi ringrazio davvero. </em></p>
-          <div class="mf-review-name-light"><strong>Enrico</strong></div>
+        <div class="mf-recensione">
+          <strong>Silvia</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho scelto di partecipare per vedere se sarei riuscita a gestire meglio i miei soldi. In particolare non riuscivo a dire no a certe piccole spese, che a fine mese mi mettevano in seria difficoltà. Mi è piaciuto che potevo pagare in tre rate senza interessi, poi il modo di comunicare di Dora e Davide, sempre chiari nelle spiegazioni. Molto utili i file per la gestione di entrate e spese. Mi è piaciuta anche la parte sul rapporto emotivo che abbiamo coi soldi.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho iniziato questo percorso senza grandi aspettative. Invece, si è rivelato per me rivoluzionario. Dora e Davide mi hanno ascoltato, accompagnato e insegnato a dare un nome alle cose, ma soprattutto mi hanno dato un metodo per gestire i soldi che guadagno e questo fa tutta la differenza del mondo. Per questo consiglio vivamente questo percorso a tutti.</em></p>
-          <div class="mf-review-name-light"><strong>Giordana</strong></div>
+        <div class="mf-recensione">
+          <strong>Vanessa</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Dora e Davide mi hanno fornito strumenti e consigli per gestire al meglio i miei soldi. Alla fine del percorso ho raggiunto i risultati che speravo: ho imparato a gestire i miei soldi e finalmente riesco a risparmiare. Consiglio il loro percorso a chiunque vuole migliorare la propria situazione economica.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho deciso di partecipare a questo percorso con mio marito perché il denaro è sempre stato per noi fonte di frequenti discussioni. Questo percorso è stato un vero e proprio lavoro sulla coppia permettendoci di avere una visione comune sulla gestione delle finanze. Consiglio questo percorso a tutti coloro che hanno un rapporto complicato con il denaro e vogliono migliorare le proprie competenze.</em></p>
-          <div class="mf-review-name-light"><strong>Rossana</strong></div>
+        <div class="mf-recensione">
+          <strong>Emanuele</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Mi è piaciuto moltissimo il vostro percorso, poiché spiegate concetti a volte difficili in maniera chiara ed esaustiva. Grazie per tutto quello che fate.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Erano anni che cercavo un metodo valido per gestire le entrate e le spese. Avevo provato tante app e file gratuiti, ma alla fine mi perdevo sempre qualcosa. Adesso finalmente i conti tornano e riesco a risparmiare più di 200 euro al mese senza rinunciare ai miei piccoli sfizi. Grazie davvero per il vostro aiuto.</em></p>
-          <div class="mf-review-name-light"><strong>Antonio</strong></div>
+        <div class="mf-recensione">
+          <strong>Enrico</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>È un percorso che si riesce ad applicare benissimo perché ti impegna in piccoli step che messi insieme ti creano un sistema che funziona e te ne accorgi quando l'hai montato. Finalmente riesco a mettere da parte per i miei progetti e per questo vi ringrazio davvero.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Da quando ho iniziato a mettere in pratica il vostro metodo tutto è cambiato. Adesso ho soldi da parte per le emergenze e per tutte quelle spese che arrivano durante l'anno e prima mi mandavano in difficoltà. Finalmente respiro. Questo senso di leggerezza è impagabile e il merito è tutto vostro. Grazie davvero.</em></p>
-          <div class="mf-review-name-light"><strong>Laura</strong></div>
+        <div class="mf-recensione">
+          <strong>Giordana</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho iniziato questo percorso senza grandi aspettative. Invece, si è rivelato per me rivoluzionario. Dora e Davide mi hanno ascoltato, accompagnato e insegnato a dare un nome alle cose, ma soprattutto mi hanno dato un metodo per gestire i soldi che guadagno e questo fa tutta la differenza del mondo. Per questo consiglio vivamente questo percorso a tutti.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Oggi finalmente ho finito di pagare il viaggio per il Giappone, siamo pronti a partire e contestualmente alla nostra partenza rifaremo il nostro bagno. I due desideri che avevamo l'anno scorso prima di iniziare questo percorso sono adesso realtà. Sono davvero felice di avervi incontrato. Grazie ancora!</em></p>
-          <div class="mf-review-name-light"><strong>Giulia C.</strong></div>
+        <div class="mf-recensione">
+          <strong>Rossana</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho deciso di partecipare a questo percorso con mio marito perché il denaro è sempre stato per noi fonte di frequenti discussioni. Questo percorso è stato un vero e proprio lavoro sulla coppia permettendoci di avere una visione comune sulla gestione delle finanze. Consiglio questo percorso a tutti coloro che hanno un rapporto complicato con il denaro e vogliono migliorare le proprie competenze.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Vi ringrazio per il bellissimo percorso che avete preparato. Nessuno mi ha mai insegnato a gestire i soldi, come per il 98% della popolazione italiana, ma è una cosa di fondamentale importanza per la propria serenità emotiva.</em></p>
-          <div class="mf-review-name-light"><strong>Manuel</strong></div>
+        <div class="mf-recensione">
+          <strong>Antonio</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Erano anni che cercavo un metodo valido per gestire le entrate e le spese. Avevo provato tante app e file gratuiti, ma alla fine mi perdevo sempre qualcosa. Adesso finalmente i conti tornano e riesco a risparmiare più di 200 euro al mese senza rinunciare ai miei piccoli sfizi. Grazie davvero per il vostro aiuto.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Grazie a voi faccio scelte più consapevoli e ho detto dei no, quando non potevo permettermi di fare certe cose, anziché sentirmi in costante affanno. Il vostro lavoro è molto importante.</em></p>
-          <div class="mf-review-name-light"><strong>Erika</strong></div>
+        <div class="mf-recensione">
+          <strong>Laura</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Da quando ho iniziato a mettere in pratica il vostro metodo tutto è cambiato. Adesso ho soldi da parte per le emergenze e per tutte quelle spese che arrivano durante l'anno e prima mi mandavano in difficoltà. Finalmente respiro. Questo senso di leggerezza è impagabile e il merito è tutto vostro. Grazie davvero.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Nessuno mi ha mai insegnato a gestire i soldi. I miei genitori sono peggio di me, ma grazie al vostro metodo finalmente riesco a mettere da parte per costruire un futuro più sereno e per la mia grande passione, i viaggi. Volevo ringraziarvi perché senza di voi non so se avrei mai pensato che fosse possibile.</em></p>
-          <div class="mf-review-name-light"><strong>Giulia B.</strong></div>
+        <div class="mf-recensione">
+          <strong>Giulia C.</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Oggi finalmente ho finito di pagare il viaggio per il Giappone, siamo pronti a partire e contestualmente alla nostra partenza rifaremo il nostro bagno. I due desideri che avevamo l'anno scorso prima di iniziare questo percorso sono adesso realtà. Sono davvero felice di avervi incontrato. Grazie ancora!</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Vi ringrazio infinitamente per i vostri preziosi suggerimenti. Grazie a voi negli ultimi mesi ho risparmiato più di quanto pensassi di poter fare. Adesso sto costruendo il mio fondo di emergenza. Non avrei mai pensato di potercela fare. Il merito è soprattutto vostro!</em></p>
-          <div class="mf-review-name-light"><strong>Bianca</strong></div>
+        <div class="mf-recensione">
+          <strong>Manuel</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Vi ringrazio per il bellissimo percorso che avete preparato. Nessuno mi ha mai insegnato a gestire i soldi, come per il 98% della popolazione italiana, ma è una cosa di fondamentale importanza per la propria serenità emotiva.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>I soldi sono sempre stati un tabù in famiglia mia, e senza accorgermene avevo assimilato le stesse paure e gli stessi limiti dei miei genitori. Per anni ho lavorato senza riuscire a mettere via nulla, finché ho capito che dovevo cambiare metodo o le mie emozioni negative avrebbero preso il sopravvento. Con Dora e Davide ho scoperto che la gestione dei soldi dipende molto di più dal rapporto che ci instauriamo che dal numero di zeri sul conto. Sono stati un piccolo faro di luce in un periodo di sconforto.</em></p>
-          <div class="mf-review-name-light"><strong>Gloria</strong></div>
+        <div class="mf-recensione">
+          <strong>Erika</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Grazie a voi faccio scelte più consapevoli e ho detto dei no, quando non potevo permettermi di fare certe cose, anziché sentirmi in costante affanno. Il vostro lavoro è molto importante.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho trovato un grandissimo valore in quello che Dora e Davide trasmettono: un metodo semplice, concreto, spiegato passo passo e con esempi pratici. Il loro modo di presentare i concetti è sempre positivo, mai giudicante, non fanno mai sentire inadeguato/a le persone alle quali si rivolgono. Ma soprattutto offrono la concreta opportunità di migliorare la propria gestione finanziaria con consapevolezza e ottimismo.</em></p>
-          <div class="mf-review-name-light"><strong>Simona</strong></div>
+        <div class="mf-recensione">
+          <strong>Giulia B.</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Nessuno mi ha mai insegnato a gestire i soldi. I miei genitori sono peggio di me, ma grazie al vostro metodo finalmente riesco a mettere da parte per costruire un futuro più sereno e per la mia grande passione, i viaggi. Volevo ringraziarvi perché senza di voi non so se avrei mai pensato che fosse possibile.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Mi sono trovata benissimo, un metodo ordinato chiaro ed efficace e Dora e Davide sono molto pazienti ed empatici! Grazie!!</em></p>
-          <div class="mf-review-name-light"><strong>Nicoletta</strong></div>
+        <div class="mf-recensione">
+          <strong>Bianca</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Vi ringrazio infinitamente per i vostri preziosi suggerimenti. Grazie a voi negli ultimi mesi ho risparmiato più di quanto pensassi di poter fare. Adesso sto costruendo il mio fondo di emergenza. Non avrei mai pensato di potercela fare. Il merito è soprattutto vostro!</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Dopo anni di tentativi falliti, finalmente grazie al metodo ideato da Dora e Davide ho imparato a gestire le spese familiari e capito molto sul mio rapporto con i soldi. Tra i tanti preziosi consigli quello che ho apprezzato di più è "di lavorarci su con quello che ho oggi senza dover far paragoni con nessuno". Lo consiglio vivamente.</em></p>
-          <div class="mf-review-name-light"><strong>Vanessa G.</strong></div>
+        <div class="mf-recensione">
+          <strong>Gloria</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>I soldi sono sempre stati un tabù in famiglia mia, e senza accorgermene avevo assimilato le stesse paure e gli stessi limiti dei miei genitori. Per anni ho lavorato senza riuscire a mettere via nulla, finché ho capito che dovevo cambiare metodo o le mie emozioni negative avrebbero preso il sopravvento. Con Dora e Davide ho scoperto che la gestione dei soldi dipende molto di più dal rapporto che ci instauriamo che dal numero di zeri sul conto. Sono stati un piccolo faro di luce in un periodo di sconforto.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Dora e Davide sono delle persone stupende. Hanno fatto una ricerca dettagliata, completa e approfondita sulla mia situazione, e hanno risposto a dubbi e domande che mi facevo da anni, a cui nessuno era mai riuscito a rispondere. Grazie a loro oggi ho più sicurezza nella scelta che devo fare, perché la posso fare conoscendo bene l'argomento. Mi hanno dato la conoscenza, e questo è un valore importantissimo. Grazie di cuore, Dora e Davide.</em></p>
-          <div class="mf-review-name-light"><strong>Barbara</strong></div>
+        <div class="mf-recensione">
+          <strong>Simona</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho trovato un grandissimo valore in quello che Dora e Davide trasmettono: un metodo semplice, concreto, spiegato passo passo e con esempi pratici. Il loro modo di presentare i concetti è sempre positivo, mai giudicante, non fanno mai sentire inadeguato/a le persone alle quali si rivolgono. Ma soprattutto offrono la concreta opportunità di migliorare la propria gestione finanziaria con consapevolezza e ottimismo.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Dopo anni di tentennamenti, prove e riprove, grazie a Davide e Dora e anche al mio impegno, in tre mesi sono riuscita a imparare a gestire e tracciare tutte le spese. So dove va a finire ogni euro del mio stipendio. Metodo semplice e intuitivo. Sono riuscita a rientrare anche con le spese e a programmare per tempo varie uscite, con accantonamenti e risparmio! Straconsigliato!!</em></p>
-          <div class="mf-review-name-light"><strong>Giuliana</strong></div>
+        <div class="mf-recensione">
+          <strong>Nicoletta</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Mi sono trovata benissimo, un metodo ordinato chiaro ed efficace e Dora e Davide sono molto pazienti ed empatici! Grazie!!</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Ho chiesto di nuovo aiuto a Dora e Davide per una questione finanziaria, sui dubbi che avevo su dei prodotti che intendevo acquistare e sui prodotti che avevo già in corso ma che non quadravano. Come sempre sono riusciti a spiegarmi bene termini, concetti e a farmi capire anche dove sbagliavo e che soprattutto prima dovevo mettere un po' in ordine le cose che già avevo e poi agire, ma agire sapendo cosa chiedere e a chi chiedere. Hanno trovato il modo per rendermi indipendente e non dipendente da chi ti propone un prodotto senza dirti le cose fino in fondo. Mi hanno offerto il loro aiuto in caso di dubbi. Li ringrazio molto perché così potrò affrontare il futuro per me e mio figlio con più consapevolezza.</em></p>
-          <div class="mf-review-name-light"><strong>Barbara</strong></div>
+        <div class="mf-recensione">
+          <strong>Vanessa G.</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Dopo anni di tentativi falliti, finalmente grazie al metodo ideato da Dora e Davide ho imparato a gestire le spese familiari e capito molto sul mio rapporto con i soldi. Tra i tanti preziosi consigli quello che ho apprezzato di più è "di lavorarci su con quello che ho oggi senza dover far paragoni con nessuno". Lo consiglio vivamente.</p>
         </div>
-
-        <div class="mf-review-card-light">
-          <div class="mf-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="mf-review-text-light"><em>Il metodo di Dora e Davide è stato la mia salvezza finanziaria. In pochi mesi grazie al loro metodo ho eliminato lo stress da stipendio: prima prosciugavo il conto entro la seconda settimana, ora arrivo al mese successivo con serenità. E poi c'è il budget delle vacanze. Per anni ho vissuto il paradosso di viaggiare e tornare a casa con il conto prosciugato. Quest'anno tutto è cambiato: ho creato un piano dettagliato e, per la prima volta, non ho sforato di un centesimo.</em></p>
-          <div class="mf-review-name-light"><strong>Chiara</strong></div>
+        <div class="mf-recensione">
+          <strong>Barbara</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Dora e Davide sono delle persone stupende. Hanno fatto una ricerca dettagliata, completa e approfondita sulla mia situazione, e hanno risposto a dubbi e domande che mi facevo da anni, a cui nessuno era mai riuscito a rispondere. Grazie a loro oggi ho più sicurezza nella scelta che devo fare, perché la posso fare conoscendo bene l'argomento. Mi hanno dato la conoscenza, e questo è un valore importantissimo. Grazie di cuore, Dora e Davide.</p>
         </div>
-
+        <div class="mf-recensione">
+          <strong>Giuliana</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Dopo anni di tentennamenti, prove e riprove, grazie a Davide e Dora e anche al mio impegno, in tre mesi sono riuscita a imparare a gestire e tracciare tutte le spese. So dove va a finire ogni euro del mio stipendio. Metodo semplice e intuitivo. Sono riuscita a rientrare anche con le spese e a programmare per tempo varie uscite, con accantonamenti e risparmio! Straconsigliato!!</p>
+        </div>
+        <div class="mf-recensione">
+          <strong>Barbara</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Ho chiesto di nuovo aiuto a Dora e Davide per una questione finanziaria, sui dubbi che avevo su dei prodotti che intendevo acquistare e sui prodotti che avevo già in corso ma che non quadravano. Come sempre sono riusciti a spiegarmi bene termini, concetti e a farmi capire anche dove sbagliavo e che soprattutto prima dovevo mettere un po' in ordine le cose che già avevo e poi agire, ma agire sapendo cosa chiedere e a chi chiedere. Hanno trovato il modo per rendermi indipendente e non dipendente da chi ti propone un prodotto senza dirti le cose fino in fondo. Mi hanno offerto il loro aiuto in caso di dubbi. Li ringrazio molto perché così potrò affrontare il futuro per me e mio figlio con più consapevolezza.</p>
+        </div>
+        <div class="mf-recensione">
+          <strong>Chiara</strong>
+          <div class="mf-stelle" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Il metodo di Dora e Davide è stato la mia salvezza finanziaria. In pochi mesi grazie al loro metodo ho eliminato lo stress da stipendio: prima prosciugavo il conto entro la seconda settimana, ora arrivo al mese successivo con serenità. E poi c'è il budget delle vacanze. Per anni ho vissuto il paradosso di viaggiare e tornare a casa con il conto prosciugato. Quest'anno tutto è cambiato: ho creato un piano dettagliato e, per la prima volta, non ho sforato di un centesimo.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEZIONE 10 — CTA FINALE (Chiusura con urgenza)
-       ============================================================ -->
+  <!-- 8. CHIUSURA -->
   <section class="mf-cta-finale">
     <div class="mf-container">
-      <h2>Inizia oggi a costruire la tua serenità economica.</h2>
-      <div class="mf-cta-buttons">
-        <span class="mf-btn mf-btn-large mf-btn-chiuso">
-          Plus &mdash; iscrizioni chiuse
-        </span>
-        <span class="mf-btn-secondary mf-btn-chiuso">
-          Premium &mdash; iscrizioni chiuse
-        </span>
-      </div>
+      <h2>Inizia oggi a costruire la tua serenità economica</h2>
+      <p data-fase="prima">Iscrizioni aperte da martedì 29 dicembre alle 18</p>
+      <p data-fase="libro aperto">Iscrizioni aperte fino a domenica 3 gennaio alle 23:59</p>
+      <p data-fase="chiuso">Le iscrizioni sono chiuse</p>
+      <a data-fase="prima libro aperto" href="#mf-pricing" class="mf-btn">Sì, voglio iniziare &rarr;</a>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       JAVASCRIPT: Countdown + Body Padding + GSAP
-       ============================================================ -->
-  <script>
-    /* --- Aggiusta il padding-top del body per la urgency bar fissa --- */
-    function adjustBodyPadding() {
-      var bar = document.getElementById('mf-urgency-bar');
-      if (bar && bar.style.display !== 'none') document.body.style.paddingTop = bar.offsetHeight + 'px';
-    }
-    adjustBodyPadding();
-    window.addEventListener('resize', adjustBodyPadding);
-
-    /* --- Fasi del lancio di novembre 2026 (ora italiana) ---
-       prima     → fino a sabato 31 ottobre: iscrizioni non ancora aperte, prezzi vantaggiosi in vetrina
-       vantaggio → 1-3 novembre: condizioni vantaggiose 147/237/297
-       pieno     → 4-5 novembre: prezzi pieni 187/277/337
-       chiuso    → dal 6 novembre: barra e urgenza finale spariscono */
-    var APERTURA       = new Date('2026-11-01T00:00:00+01:00');
-    var FINE_VANTAGGIO = new Date('2026-11-04T00:00:00+01:00');
-    var CHIUSURA       = new Date('2026-11-06T00:00:00+01:00');
-
-    // Per provare la pagina in un'altra fase: dalla console, oraSimulata = new Date('2026-11-04T10:00:00+01:00')
-    var oraSimulata = null;
-    var faseMostrata = null;
-
-    function faseCorrente(now) {
-      if (now < APERTURA) return 'prima';
-      if (now < FINE_VANTAGGIO) return 'vantaggio';
-      if (now < CHIUSURA) return 'pieno';
-      return 'chiuso';
-    }
-
-    // Mostra solo gli elementi della fase in corso
-    function mostraFase(fase) {
-      if (fase === faseMostrata) return;
-      faseMostrata = fase;
-      document.querySelectorAll('[data-fase]').forEach(function(el) {
-        el.classList.toggle('mf-fase-attiva', el.getAttribute('data-fase').split(' ').indexOf(fase) !== -1);
-      });
-    }
-
-    /* --- Countdown Timer — punta alla prossima scadenza della fase in corso --- */
-    function pad(n) { return String(n).padStart(2, '0'); }
-
-    function updateCountdown() {
-      var now      = oraSimulata || new Date();
-      var fase     = faseCorrente(now);
-      var deadline = { prima: APERTURA, vantaggio: FINE_VANTAGGIO, pieno: CHIUSURA, chiuso: CHIUSURA }[fase];
-      var diff     = deadline - now;
-      var els      = document.querySelectorAll('.mf-countdown');
-
-      mostraFase(fase);
-
-      if (diff <= 0) {
-        var bar = document.getElementById('mf-urgency-bar');
-        if (bar) { bar.style.display = 'none'; adjustBodyPadding(); }
-        els.forEach(function(el) {
-          var section = el.closest('.mf-urgenza-finale');
-          if (section) section.style.display = 'none';
-        });
-        return;
-      }
-
-      var days    = Math.floor(diff / (1000 * 60 * 60 * 24));
-      var hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      var seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      var html =
-        '<span class="mf-cd-unit">' + days + '<small>g</small></span>' +
-        '<span class="mf-cd-sep">:</span>' +
-        '<span class="mf-cd-unit">' + pad(hours) + '<small>h</small></span>' +
-        '<span class="mf-cd-sep">:</span>' +
-        '<span class="mf-cd-unit">' + pad(minutes) + '<small>m</small></span>' +
-        '<span class="mf-cd-sep">:</span>' +
-        '<span class="mf-cd-unit">' + pad(seconds) + '<small>s</small></span>';
-
-      els.forEach(function(el) { el.innerHTML = html; });
-      adjustBodyPadding();
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    /* --- GSAP ScrollTrigger animations --- */
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(ScrollTrigger);
-
-      /* Elementi singoli .mf-animate */
-      document.querySelectorAll('.mf-animate').forEach(function(el) {
-        gsap.fromTo(el,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1, y: 0,
-            duration: 0.7,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 88%',
-              once: true,
-              onEnter: function() { el.classList.add('is-visible'); }
-            }
-          }
-        );
-      });
-
-      /* Gruppi con stagger — le 3 card pricing */
-      document.querySelectorAll('.mf-animate-group').forEach(function(group) {
-        var children = group.querySelectorAll('.mf-animate-child');
-        gsap.fromTo(children,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1, y: 0,
-            duration: 0.6,
-            ease: 'power2.out',
-            stagger: 0.15,
-            scrollTrigger: {
-              trigger: group,
-              start: 'top 88%',
-              once: true
-            }
-          }
-        );
-      });
-    }
-  </script>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
   <footer class="mf-footer">
     <div class="mf-container">
       <p class="mf-footer-brand">Maleducati Finanziari</p>
-      <p>P. IVA: 13069380015</p>
-      <p>Via Cardinale Maurilio Fossati 20 &mdash; 10141 Torino (TO)</p>
+      <p>P. IVA 13069380015 &middot; Via Cardinale Maurilio Fossati 20, 10141 Torino</p>
     </div>
   </footer>
+
+  <script>
+  /* Fasi del lancio di dicembre 2026 (ora italiana). La pagina cambia da sola:
+     prima  → fino a martedì 29 dicembre alle 18: bottoni di acquisto spenti
+     libro  → iscrizioni aperte con il libro in omaggio, fino al 31 dicembre alle 23:59
+     aperto → iscrizioni aperte senza libro, fino a domenica 3 gennaio alle 23:59
+     chiuso → dal 4 gennaio */
+  (function () {
+    var APERTURA   = new Date('2026-12-29T18:00:00+01:00');
+    var FINE_LIBRO = new Date('2027-01-01T00:00:00+01:00');
+    var CHIUSURA   = new Date('2027-01-04T00:00:00+01:00');
+
+    // Solo in anteprima sul computer: ?fase=libro mostra la pagina in quella fase
+    var prova = location.hostname === 'localhost' ? new URLSearchParams(location.search).get('fase') : null;
+
+    function aggiorna() {
+      var ora = new Date();
+      var fase = prova || (ora < APERTURA ? 'prima' : ora < FINE_LIBRO ? 'libro' : ora < CHIUSURA ? 'aperto' : 'chiuso');
+      document.querySelectorAll('[data-fase]').forEach(function (el) {
+        el.classList.toggle('mf-fase-attiva', el.getAttribute('data-fase').split(' ').indexOf(fase) !== -1);
+      });
+    }
+    aggiorna();
+    setInterval(aggiorna, 1000);
+  })();
+  </script>
 
   <!-- TRACCIAMENTO CHECKOUT
        1) Salva i parametri UTM con cui la persona è arrivata (validi 30 giorni).
        2) Quando clicca un bottone che porta al pagamento (Esmerise o un altro sito),
           aggiunge gli UTM al link e invia a Meta l'evento InitiateCheckout.
-       Funziona da solo anche quando a gennaio i bottoni "Iscrizioni chiuse" diventano link. -->
+       Funziona da solo con i bottoni che compaiono all'apertura delle iscrizioni. -->
   <script>
   (function () {
     var CHIAVI = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fonte'];
